@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шаг в профессию Караганда</title>
+<meta name="claude:search" content="Сайт профориентации на казахском и русском с двумя входами: для учеников и для организаций. Ученик без регистрации проходит тест из пяти вопросов и видит подходящие микро-задачи, наставников для однодневной тени специалиста и проблемы района, а для заявки входит по логину. Организация добавляет предложения, принимает заявки, отмечает состоявшиеся встречи и повторные приглашения. Яркий синий постер со степным городом и терриконами.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1122);--ink:light-dark(#141622,#eef0f8);--mute:light-dark(#555b70,#a7adc4);
+--blue:light-dark(#2340d8,#5f78ff);--deep:light-dark(#1a2fa6,#1b2357);--coral:light-dark(#e8452a,#ff7457);
+--sand:light-dark(#f6ead2,#231f33);--card:light-dark(#ffffff,#171b33);--line:light-dark(#dfe2ec,#2c3258);--soft:light-dark(#eef1ff,#1a2046)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,"Golos Text",sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.6vw,40px);font-weight:800}
+h3{font-size:19px;font-weight:600}
+p{margin:0 0 .8em;max-width:68ch}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+nav b{font-family:Unbounded,sans-serif;font-size:15px;margin-right:auto}
+nav b span{color:#ffb4a5}
+nav .scroll{display:flex;gap:4px;overflow-x:auto}
+nav a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:10px;white-space:nowrap;font-weight:500}
+nav a:hover,nav a:focus-visible{background:#ffffff22}
+.cnt{background:var(--coral);color:#fff;border-radius:99px;padding:0 7px;font-size:13px;margin-left:4px}
+.hero{background:var(--blue);color:#fff;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero p{font-size:18px;color:#e6eaff}
+.hero svg{width:100%;height:auto;display:block;border-radius:22px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+button,.btn{font:600 16px "Golos Text",sans-serif;min-height:44px;padding:10px 18px;border-radius:12px;border:2px solid transparent;cursor:pointer;background:var(--coral);color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,label:focus-within{outline:3px solid var(--coral);outline-offset:2px}
+button.ghost{background:transparent;color:inherit;border-color:currentColor}
+button.blue{background:var(--blue)}
+button.sm{min-height:38px;padding:6px 12px;font-size:15px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.stats{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:22px}
+.stats div{font-size:15px;color:#dfe5ff}
+.stats strong{display:block;font:800 30px Unbounded,sans-serif;color:#fff}
+/* quiz */
+.quiz{background:var(--sand)}
+.qgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:760px){.qgrid{grid-template-columns:minmax(0,1fr)}}
+fieldset{border:0;background:var(--card);border-radius:18px;padding:18px;margin:0}
+legend{float:left;width:100%;font-weight:700;font-size:17px;margin-bottom:10px}
+legend small{font-weight:400;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;clear:both}
+.chips label{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:99px;border:2px solid var(--line);cursor:pointer;font-weight:500;user-select:none}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips label:has(input:checked){background:var(--blue);border-color:var(--blue);color:#fff}
+select,input,textarea{font:16px "Golos Text",sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.field{display:grid;gap:6px;margin-bottom:12px}
+.field span{font-weight:600;font-size:15px}
+.note{font-size:13px;color:var(--mute)}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.pct{font:800 22px Unbounded,sans-serif;color:var(--blue);white-space:nowrap}
+.tag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--soft);color:var(--ink);margin:0 4px 4px 0}
+.tag.f{background:var(--coral);color:#fff}
+.task{background:var(--soft);border-radius:12px;padding:10px 12px}
+.task b{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.card .row{margin-top:auto;padding-top:6px}
+.meta{font-size:14px;color:var(--mute)}
+/* opportunity */
+.opp{background:var(--deep);color:#fff}
+.opp .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:start}
+@media(max-width:820px){.opp .grid{grid-template-columns:minmax(0,1fr)}}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 2.4em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:22px;border-radius:6px;background:#ffffff33}
+.bar i.hi{background:var(--coral)}
+.bar em{font-style:normal;font-weight:700;text-align:right}
+.verdict{background:#ffffff14;border-radius:18px;padding:20px}
+.verdict h3{color:#fff}
+.verdict .big{font:800 40px Unbounded,sans-serif;color:#ffb4a5}
+/* shadow */
+.shadow .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.shadow .grid{grid-template-columns:minmax(0,1fr)}}
+.card.sel{border:2px solid var(--blue);box-shadow:0 0 0 4px var(--soft)}
+.panel{background:var(--sand);border-radius:20px;padding:20px;position:sticky;top:80px}
+@media(max-width:900px){.panel{position:static}}
+.panel ol{padding-left:22px;margin:8px 0 14px}
+.panel li{margin-bottom:6px}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+/* exchange */
+.ex{background:var(--sand)}
+.sprint{list-style:none;padding:0;margin:6px 0;display:grid;gap:6px}
+.sprint li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;background:var(--soft);border-radius:10px;padding:8px 10px;font-size:15px}
+.sprint li span{font-weight:700;color:var(--blue);white-space:nowrap}
+details summary{cursor:pointer;font-weight:600;min-height:32px}
+.tz{font-size:15px}
+.tz dt{font-weight:700;margin-top:6px}.tz dd{margin:0}
+.addp{margin-top:28px;background:var(--card);border-radius:20px;padding:20px;border:1px solid var(--line)}
+.addp .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 14px}
+/* cabinet */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 16px}
+.tabs button{background:var(--soft);color:var(--ink)}
+.tabs button[aria-pressed=true]{background:var(--blue);color:#fff}
+.req{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 18px;padding:16px 0;border-top:1px solid var(--line)}
+.req p{margin:4px 0 0;font-size:15px}
+.st{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--soft)}
+.st.ok{background:#1f9d55;color:#fff}.st.no{background:#8b8fa3;color:#fff}.st.new{background:var(--coral);color:#fff}
+.empty{padding:28px;border:2px dashed var(--line);border-radius:18px;text-align:center;color:var(--mute)}
+footer{background:var(--deep);color:#cfd6ff;font-size:14px}
+footer a{color:#fff}
+dialog{border:0;border-radius:20px;padding:0;width:min(560px,calc(100vw - 24px));background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0a0d2299}
+dialog form{padding:22px}
+dialog h3{margin-bottom:6px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:50;font-weight:600;max-width:calc(100vw - 32px);display:none}
+.hidden{display:none!important}
+.who{display:flex;align-items:center;gap:8px;font-size:15px;flex-wrap:wrap}
+.who span{opacity:.85}
+nav button{background:transparent;color:#fff;padding:10px 12px;font-weight:500;min-height:44px;border-radius:10px}
+nav button:hover{background:#ffffff22}
+nav .out{border:2px solid #ffffff66;padding:6px 12px;min-height:40px}
+.auth{background:var(--sand);min-height:70vh;display:grid;place-items:center}
+.authbox{background:var(--card);border-radius:24px;padding:clamp(20px,4vw,36px);width:min(520px,100%);border:1px solid var(--line)}
+.authbox .tabs{margin:14px 0 18px}
+.err{color:var(--coral);font-weight:600;min-height:1.4em;margin:4px 0 10px}
+.choose{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:22px}
+.choose button{display:block;text-align:left;padding:18px 20px;border-radius:18px;font-size:18px;line-height:1.3}
+.choose button small{display:block;font-weight:400;font-size:15px;opacity:.9;margin-top:4px}
+.choose .alt{background:#fff;color:var(--deep)}
+.phead{background:var(--blue);color:#fff}
+.kpis{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.kpis div{background:#ffffff1f;border-radius:16px;padding:12px 18px;min-width:130px}
+.kpis strong{display:block;font:800 32px Unbounded,sans-serif}
+.kpis .hot{background:var(--coral)}
+.reply{background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:15px}
+.act{display:grid;gap:8px;min-width:min(100%,260px);align-self:start;align-content:start}
+.act textarea{min-height:70px}
+.safe{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:15px;margin:0 0 12px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;font-weight:500;cursor:pointer}
+.check input{width:22px;height:22px;min-height:0;margin-top:2px;flex:none}
+.offer .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 14px}
+.offer .chips{margin-bottom:12px}
+.sv div{background:var(--soft);color:var(--ink)}.sv .hot{background:var(--coral);color:#fff}
+.qt{background:var(--sand);border-radius:18px;padding:18px;font-size:17px}.qt p{margin:0 0 6px}
+.ok-b{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:99px;background:#1f9d55;color:#fff;margin:0 4px 4px 0}.no-b{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--soft);margin:0 4px 4px 0}
+@media(max-width:700px){.req{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav>
+  <b data-route="" role="link" tabindex="0" style="cursor:pointer">Шаг в профессию <span>· Караганда</span></b>
+  <div class="scroll" id="navLinks"></div>
+  <div class="who"><span id="whoName"></span><button class="out hidden" id="logout">Выйти</button><button class="out hidden" id="loginBtn">Войти</button><button class="out" id="lang" lang="kk">Қазақша</button></div>
+</nav>
+
+<header class="band hero" id="hero">
+  <div class="wrap" style="max-width:640px;margin:0">
+    <h1>Попробуй профессию в Караганде, прежде чем выбирать вуз</h1>
+    <p>Ответь на 5 вопросов. Мы подберём местные организации с реальной задачей на 1–2 часа, наставника на день рядом с профи и мини-проекты для бизнеса твоего района. Остаться, уехать или вернуться — решать тебе, но уже зная, что есть в городе.</p>
+    <div class="row" id="heroStudent"><button data-go="test">Пройти тест</button><button class="ghost" data-go="exchange">Смотреть задачи района</button></div>
+    <div class="choose" id="heroLanding">
+      <button data-route="uchenik">Я ученик<small>Тест, задачи и пробы без регистрации</small></button>
+      <button class="alt" data-route="nastavnik">Я организация или наставник<small>Добавлять задачи и принимать заявки</small></button>
+    </div>
+    <div class="stats" id="heroStats"></div>
+  </div>
+  <svg viewBox="0 0 600 440" role="img" aria-label="Иллюстрация: степной город с терриконами, шахтным копром и школой">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd7b8"/><stop offset="1" stop-color="#ff9e7d"/></linearGradient>
+      <linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9c98f"/><stop offset="1" stop-color="#d4a964"/></linearGradient>
+    </defs>
+    <rect width="600" height="440" fill="url(#sky)"/>
+    <circle cx="455" cy="120" r="58" fill="#fff4dc"/>
+    <path d="M0 250 Q120 225 240 245 T600 235 V440 H0Z" fill="#c9b1d6" opacity=".55"/>
+    <path d="M40 270 L135 150 L230 270Z" fill="#4a4660"/><path d="M135 150 L230 270 H170Z" fill="#35324a"/><path d="M135 150 L120 170 L150 170Z" fill="#7c7896"/>
+    <path d="M190 270 L265 185 L340 270Z" fill="#5a5672"/><path d="M265 185 L340 270 H290Z" fill="#403d57"/>
+    <g transform="translate(430 150)">
+      <path d="M0 125 L28 0 H44 L72 125" fill="none" stroke="#1a2fa6" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M10 80 H62 M18 45 H54" stroke="#1a2fa6" stroke-width="6"/>
+      <circle cx="36" cy="0" r="22" fill="none" stroke="#e8452a" stroke-width="7"/>
+      <circle cx="36" cy="0" r="5" fill="#e8452a"/>
+      <path d="M36 0 L-40 125" stroke="#1a2fa6" stroke-width="4"/>
+    </g>
+    <rect x="0" y="268" width="600" height="172" fill="url(#st)"/>
+    <g fill="#2340d8">
+      <rect x="30" y="200" width="90" height="100" rx="3"/><rect x="128" y="225" width="70" height="75" rx="3"/>
+      <rect x="320" y="215" width="96" height="85" rx="3"/>
+    </g>
+    <g fill="#1a2fa6"><rect x="98" y="200" width="22" height="100"/><rect x="180" y="225" width="18" height="75"/><rect x="394" y="215" width="22" height="85"/></g>
+    <g fill="#ffe9a8">
+      <rect x="42" y="214" width="12" height="10"/><rect x="62" y="214" width="12" height="10"/><rect x="42" y="236" width="12" height="10"/><rect x="82" y="258" width="12" height="10"/><rect x="62" y="280" width="12" height="10"/>
+      <rect x="140" y="238" width="10" height="9"/><rect x="158" y="258" width="10" height="9"/>
+      <rect x="332" y="228" width="12" height="10"/><rect x="352" y="250" width="12" height="10"/><rect x="372" y="228" width="12" height="10"/><rect x="332" y="272" width="12" height="10"/>
+    </g>
+    <g transform="translate(205 262)">
+      <rect x="0" y="0" width="110" height="46" fill="#fff" /><path d="M-6 2 L55 -26 L116 2Z" fill="#e8452a"/>
+      <rect x="44" y="18" width="22" height="28" fill="#1a2fa6"/><rect x="10" y="12" width="20" height="14" fill="#9fb0ff"/><rect x="80" y="12" width="20" height="14" fill="#9fb0ff"/>
+      <text x="55" y="-6" text-anchor="middle" font-family="Golos Text,sans-serif" font-size="11" font-weight="700" fill="#fff">МЕКТЕП</text>
+    </g>
+    <path d="M0 340 Q300 300 600 345 V440 H0Z" fill="#c4954f"/>
+    <path d="M250 440 Q300 360 330 300" stroke="#fff3dc" stroke-width="16" fill="none" stroke-linecap="round" stroke-dasharray="2 22"/>
+    <ellipse cx="318" cy="392" rx="26" ry="6" fill="#00000033"/>
+    <g transform="translate(305 330)">
+      <rect x="2" y="20" width="22" height="34" rx="9" fill="#e8452a"/>
+      <rect x="-2" y="22" width="12" height="26" rx="5" fill="#1a2fa6"/>
+      <circle cx="13" cy="10" r="11" fill="#7a4b2a"/>
+      <rect x="5" y="52" width="6" height="12" fill="#141622"/><rect x="15" y="52" width="6" height="12" fill="#141622"/>
+    </g>
+    <g font-family="Golos Text,sans-serif" font-size="13" font-weight="600" fill="#141622">
+      <rect x="440" y="300" width="138" height="28" rx="14" fill="#fff"/><text x="509" y="319" text-anchor="middle">инженер-маркшейдер</text>
+      <rect x="22" y="168" width="104" height="26" rx="13" fill="#fff"/><text x="74" y="186" text-anchor="middle">IT-студия</text>
+      <rect x="318" y="186" width="100" height="26" rx="13" fill="#fff"/><text x="368" y="204" text-anchor="middle">медцентр</text>
+    </g>
+  </svg>
+
+</header>
+
+
+<section class="band" id="survey">
+  <div class="wrap">
+    <h2>Что сказали школьники Караганды</h2>
+    <p>Онлайн-опрос в декабре 2026 года: 5 учеников 7, 9 и 10 классов. Выборка маленькая и не репрезентативная, это первый замер, а не вывод обо всех.</p>
+    <div class="kpis sv" id="svKpi"></div>
+    <div class="cards" id="svBars"></div>
+    <h3 style="margin-top:28px">Что мы сделали по ответам</h3>
+    <div class="cards" id="svDone"></div>
+    <div id="quotes"></div>
+  </div>
+</section>
+
+<section class="band auth hidden" id="vAuth">
+  <div class="authbox">
+    <h2 id="authTitle" style="font-size:28px"></h2>
+    <p class="meta" id="authSub"></p>
+    <div class="tabs" role="group" aria-label="Вход или регистрация">
+      <button class="sm" data-am="in" id="amIn">Войти</button><button class="sm" data-am="up" id="amUp">Зарегистрироваться</button>
+    </div>
+    <form id="authForm" novalidate>
+      <label class="field"><span>Логин</span><input id="aLogin" autocomplete="username" placeholder="латиница и цифры" required></label>
+      <label class="field"><span>Пароль</span><input id="aPass" type="password" autocomplete="current-password" required></label>
+      <div id="upFields">
+        <div id="upStudent">
+          <label class="field"><span>Имя или ник</span><input id="aNick" placeholder="Как к тебе обращаться"></label>
+          <label class="field"><span>Класс</span><select id="aGrade"><option>7</option><option>8</option><option selected>9</option><option>10</option><option>11</option></select></label>
+          <p class="safe">Мы не спрашиваем фамилию, школу, телефон и геолокацию. Наставник отвечает прямо на сайте.</p>
+        </div>
+        <div id="upPartner">
+          <label class="field"><span>Название организации</span><input id="aOrg"></label>
+          <label class="field"><span>Контактное лицо</span><input id="aName" autocomplete="name"></label>
+          <label class="field"><span>Район</span><select id="aArea"></select></label>
+          <label class="field"><span>Телефон или Telegram организации</span><input id="aContact"></label>
+        </div>
+      </div>
+      <p class="err" id="aErr" role="alert"></p>
+      <div class="row"><button type="submit" id="aBtn">Войти</button><button type="button" class="ghost" id="authBack">Назад</button></div>
+    </form>
+  </div>
+</section>
+
+<main id="vStudent" class="hidden">
+<section class="band quiz" id="test">
+  <div class="wrap">
+    <h2>Пять вопросов о тебе</h2>
+    <p>Отвечай как есть, а не как «правильно». Ответы остаются только на этом устройстве.</p>
+    <form id="quiz">
+      <div class="qgrid">
+        <fieldset><legend>1. Что тебе интереснее? <small>до 2 вариантов</small></legend><div class="chips" data-q="f" data-max="2"></div></fieldset>
+        <fieldset><legend>2. Что у тебя уже получается? <small>сколько угодно</small></legend><div class="chips" data-q="s" data-max="6"></div></fieldset>
+        <fieldset><legend>3. Как тебе комфортнее работать?</legend><div class="chips" data-q="w" data-max="1"></div></fieldset>
+        <fieldset><legend>4. С чем больше нравится иметь дело?</legend><div class="chips" data-q="o" data-max="1"></div></fieldset>
+        <fieldset><legend>5. Что важно в будущей работе? <small>до 2 вариантов</small></legend><div class="chips" data-q="v" data-max="2"></div></fieldset>
+        <fieldset><legend>Твой район</legend><select id="district" aria-label="Район"></select><p class="note" style="margin-top:8px">Места рядом с домом получают небольшой плюс в подборе.</p></fieldset>
+      </div>
+      <div class="row" style="margin-top:18px"><button type="submit">Подобрать</button><button type="button" class="ghost" id="resetQ">Сбросить ответы</button><span class="note" id="qHint"></span></div>
+    </form>
+  </div>
+</section>
+
+<section class="band" id="tasks">
+  <div class="wrap">
+    <h2>Микро-задачи и пробы</h2>
+    <p>Реальная задача на 1–2 часа от местной организации или однодневная проба. Заявка уходит наставнику, ответ придёт сюда же.</p>
+    <div class="cards" id="taskCards"></div>
+  </div>
+</section>
+
+<section class="band opp" id="city">
+  <div class="wrap grid">
+    <div>
+      <h2>Что город может дать прямо сейчас</h2>
+      <p style="color:#dfe5ff">Задачи, наставники и проекты района на платформе по направлениям. Твоё направление подсвечено.</p>
+      <div class="bars" id="bars"></div>
+    </div>
+    <div class="verdict" id="verdict"></div>
+  </div>
+</section>
+
+<section class="band shadow" id="shadow">
+  <div class="wrap">
+    <h2>Тень специалиста на один день</h2>
+    <p>Наставник подбирается по стилю работы и ценностям. Выбери человека и время на 2–3 часа и получи свой чек-лист вопросов, чтобы не стоять в углу молча.</p>
+    <div class="grid">
+      <div class="cards" id="mentorCards" style="margin-top:0"></div>
+      <aside class="panel" id="shadowPanel"></aside>
+    </div>
+  </div>
+</section>
+
+<section class="band ex" id="exchange">
+  <div class="wrap">
+    <h2>Биржа микро-проблем района</h2>
+    <p>Бизнес, школы и НКО описывают небольшую проблему, а сайт разбивает её на спринт на 3–5 часов с готовым ТЗ. Возьми задачу и отправь владельцу мини-план решения.</p>
+    <div class="row" id="exFilter" role="group" aria-label="Фильтр"></div>
+    <div class="cards" id="probCards"></div>
+  </div>
+</section>
+
+<section class="band" id="mine">
+  <div class="wrap">
+    <h2>Мои заявки</h2>
+    <p>Здесь видно, что ответил наставник. Статус обновляется сам.</p>
+    <div id="mineBody"></div>
+  </div>
+</section>
+</main>
+
+<main id="vPartner" class="hidden">
+<section class="band phead">
+  <div class="wrap">
+    <h2 id="pTitle"></h2>
+    <p id="pSub" style="color:#e6eaff"></p>
+    <div class="kpis" id="kpis"></div>
+  </div>
+</section>
+<section class="band" id="inbox">
+  <div class="wrap">
+    <h2>Входящие заявки</h2>
+    <p>Примите заявку и напишите, когда и куда прийти. После встречи отметьте, что она состоялась, и при желании пригласите ученика снова.</p>
+    <div class="safe">Безопасный формат для подростков: учебная задача, экскурсия или день на работе рядом с наставником, без трудового договора, в рабочее время и в присутствии взрослых сотрудников.</div>
+    <div class="tabs" id="inTabs"></div>
+    <div id="inList"></div>
+  </div>
+</section>
+<section class="band ex" id="add">
+  <div class="wrap">
+    <h2>Добавить предложение</h2>
+    <p>Ученики увидят его в подборке, если оно совпадёт с их интересами.</p>
+    <div class="tabs" id="kindTabs"></div>
+    <form class="addp offer" id="offerForm" style="margin-top:8px"></form>
+    <h3 style="margin-top:28px">Ваши предложения</h3>
+    <div class="cards" id="myOffers"></div>
+  </div>
+</section>
+<section class="band hidden" id="complaints">
+  <div class="wrap">
+    <h2>Жалобы учеников</h2>
+    <p>Видны только владельцу платформы.</p>
+    <div id="cList"></div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap row" style="justify-content:space-between">
+    <span>Шаг в профессию · Караганда</span>
+    <span id="storeNote"></span>
+  </div>
+</footer>
+
+<dialog id="dlg">
+  <form id="dlgForm" method="dialog">
+    <h3 id="dlgTitle"></h3>
+    <p class="meta" id="dlgSub"></p>
+    <label class="field"><span id="fPlanLbl"></span><textarea id="fPlan"></textarea></label>
+    <p class="safe">Встреча проходит днём, в присутствии наставника, без трудового договора. Если что-то пойдёт не так, нажми «Сообщить о проблеме» в своих заявках.</p>
+    <label class="check"><input type="checkbox" id="fGroup"><span>Хочу прийти с другом или группой</span></label>
+    <label class="check"><input type="checkbox" id="fConsent"><span>Родители или опекуны знают о заявке и согласны</span></label>
+    <p class="err" id="dErr" role="alert"></p>
+    <div class="row"><button type="submit" id="dlgOk">Отправить заявку</button><button type="button" class="ghost" id="dlgCancel">Отмена</button></div>
+  </form>
+</dialog>
+<dialog id="cdlg">
+  <form id="cForm" method="dialog">
+    <h3>Сообщить о проблеме</h3>
+    <p class="meta">Сообщение увидит только модератор платформы, не организация.</p>
+    <label class="field"><span>Что случилось?</span><textarea id="cText" required></textarea></label>
+    <div class="row"><button type="submit">Отправить</button><button type="button" class="ghost" id="cCancel">Отмена</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const KK={
+// nav / common
+'Шаг в профессию':'Мамандыққа қадам','Шаг в профессию · Караганда':'Мамандыққа қадам · Қарағанды','· Караганда':'· Қарағанды','Выйти':'Шығу','Войти':'Кіру','Зарегистрироваться':'Тіркелу','Назад':'Артқа','Отмена':'Болдырмау','Отправить':'Жіберу',
+'Тест':'Тест','Пробы':'Сынақтар','Тень специалиста':'Маман көлеңкесі','Биржа задач':'Тапсырмалар биржасы','Мои заявки':'Менің өтінімдерім','Заявки':'Өтінімдер','Добавить предложение':'Ұсыныс қосу',
+// hero
+'Попробуй профессию в Караганде, прежде чем выбирать вуз':'ЖОО таңдамас бұрын Қарағандыда мамандықты байқап көр',
+'Ответь на 5 вопросов. Мы подберём местные организации с реальной задачей на 1–2 часа, наставника на день рядом с профи и мини-проекты для бизнеса твоего района. Остаться, уехать или вернуться — решать тебе, но уже зная, что есть в городе.':'5 сұраққа жауап бер. Біз 1–2 сағаттық нақты тапсырмасы бар жергілікті ұйымдарды, кәсіпқоймен бір күн өткізетін тәлімгерді және ауданыңдағы бизнеске арналған шағын жобаларды табамыз. Қалу, кету немесе оралу — өз шешімің, бірақ енді қалада не бар екенін біле отырып.',
+'Пройти тест':'Тесттен өту','Смотреть задачи района':'Аудан тапсырмаларын көру',
+'Я ученик':'Мен оқушымын','Тест, задачи и пробы без регистрации':'Тест, тапсырмалар мен сынақтар тіркелусіз',
+'Я организация или наставник':'Мен ұйым немесе тәлімгермін','Добавлять задачи и принимать заявки':'Тапсырма қосу және өтінімдерді қабылдау',
+'Иллюстрация: степной город с терриконами, шахтным копром и школой':'Сурет: террикондары, шахта копры және мектебі бар дала қаласы',
+'IT-студия':'IT-студия','медцентр':'медорталық','инженер-маркшейдер':'маркшейдер-инженер',
+'предложений с задачами':'тапсырмасы бар ұсыныс','наставников':'тәлімгер','проблем района':'аудан мәселесі',
+// auth
+'Логин':'Логин','Пароль':'Құпиясөз','латиница и цифры':'латын әріптері мен сандар','Имя или ник':'Аты немесе лақап аты','Как к тебе обращаться':'Саған қалай жүгінейік','Класс':'Сынып',
+'Мы не спрашиваем фамилию, школу, телефон и геолокацию. Наставник отвечает прямо на сайте.':'Біз тегіңді, мектебіңді, телефоныңды және геолокацияңды сұрамаймыз. Тәлімгер жауабын осы сайтта жазады.',
+'Название организации':'Ұйымның атауы','Контактное лицо':'Байланыс тұлғасы','Район':'Аудан','Телефон или Telegram организации':'Ұйымның телефоны немесе Telegram',
+'Вход для ученика':'Оқушы ретінде кіру','Регистрация ученика':'Оқушыны тіркеу','Вход для организации':'Ұйым ретінде кіру','Регистрация организации':'Ұйымды тіркеу',
+'Войди, чтобы отправить заявку и видеть ответы наставников.':'Өтінім жіберу және тәлімгерлердің жауабын көру үшін кір.',
+'Войдите, чтобы добавлять предложения и принимать заявки учеников.':'Ұсыныс қосу және оқушылардың өтінімдерін қабылдау үшін кіріңіз.',
+'Создать аккаунт':'Аккаунт жасау','Вход или регистрация':'Кіру немесе тіркелу',
+'Логин: от 3 до 30 символов, латиница, цифры, точка, дефис':'Логин: 3–30 таңба, латын әріптері, сандар, нүкте, дефис',
+'Пароль должен быть не короче 6 символов':'Құпиясөз кемінде 6 таңба болуы керек','Неверный логин или пароль':'Логин немесе құпиясөз қате',
+'Это аккаунт ученика. Войдите на сайте для учеников.':'Бұл оқушы аккаунты. Оқушылар сайтында кіріңіз.',
+'Это аккаунт организации. Войдите на сайте для организаций.':'Бұл ұйым аккаунты. Ұйымдар сайтында кіріңіз.',
+'Такой логин уже занят':'Бұл логин бос емес','Заполните все поля':'Барлық өрісті толтырыңыз',
+'Не удалось связаться с хранилищем. Попробуйте ещё раз.':'Қоймамен байланыс орнамады. Қайта көріңіз.','Здравствуйте':'Сәлеметсіз бе',
+// quiz
+'Пять вопросов о тебе':'Өзің туралы бес сұрақ','Отвечай как есть, а не как «правильно». Ответы остаются только на этом устройстве.':'«Дұрыс» емес, шынын жаз. Жауаптар тек осы құрылғыда қалады.',
+'1. Что тебе интереснее?':'1. Саған не қызықтырақ?','до 2 вариантов':'2 нұсқаға дейін','2. Что у тебя уже получается?':'2. Қолыңнан не келеді?','сколько угодно':'қанша болса да',
+'3. Как тебе комфортнее работать?':'3. Қалай жұмыс істеген ыңғайлы?','4. С чем больше нравится иметь дело?':'4. Немен жұмыс істеген ұнайды?','5. Что важно в будущей работе?':'5. Болашақ жұмыста не маңызды?','Твой район':'Сенің ауданың',
+'Места рядом с домом получают небольшой плюс в подборе.':'Үйге жақын орындар іріктеуде аздап артықшылық алады.',
+'Подобрать':'Іріктеу','Сбросить ответы':'Жауаптарды тазалау','Здесь можно выбрать не больше':'Мұнда ең көбі таңдауға болады:','Выбери хотя бы один интерес':'Кемінде бір қызығушылықты таңда','Подборка обновлена':'Іріктеу жаңартылды',
+// fields & options
+'IT и программы':'IT және бағдарламалар','Медицина':'Медицина','Инженерия и производство':'Инженерия және өндіріс','Бизнес и сервис':'Бизнес және қызмет көрсету','Медиа и дизайн':'Медиа және дизайн','Экология и аграрка':'Экология және агро','Образование':'Білім беру',
+'Компьютеры и программы':'Компьютер және бағдарламалар','Здоровье и люди':'Денсаулық және адамдар','Техника и механизмы':'Техника және механизмдер','Бизнес и деньги':'Бизнес және ақша','Видео, дизайн, тексты':'Видео, дизайн, мәтін','Природа и экология':'Табиғат және экология','Учить и объяснять':'Оқыту және түсіндіру',
+'Уверенно работаю за компьютером':'Компьютерде сенімді жұмыс істеймін','Считать и разбираться в цифрах':'Санау және сандарды түсіну','Рисовать, монтировать':'Сурет салу, монтаж','Говорить с людьми':'Адамдармен сөйлесу','Делать руками':'Қолмен жасау','Писать тексты':'Мәтін жазу',
+'В команде, в движении':'Командада, қозғалыста','Спокойно и сосредоточенно':'Тыныш әрі зейінмен','По-разному':'Әртүрлі','С людьми':'Адамдармен','С техникой и вещами':'Техникамен және заттармен','С данными и идеями':'Деректермен және идеялармен',
+'Помогать людям':'Адамдарға көмектесу','Доход и рост':'Табыс және өсу','Создавать новое':'Жаңа нәрсе жасау','Стабильность':'Тұрақтылық','Чтобы город стал лучше':'Қала жақсарсын деп',
+'Центр (Казыбек би)':'Орталық (Қазыбек би)','Юго-Восток':'Оңтүстік-Шығыс','Майкудук':'Майқұдық','Пришахтинск':'Пришахтинск','Михайловка':'Михайловка','Федоровка':'Федоровка','Сортировка':'Сортировка',
+'Сайт-визитка':'Сайт-визитка','Меню':'Мәзір','Рилс / видео':'Рилс / видео','Таблица учёта':'Есеп кестесі','Афиша и пост':'Афиша және пост','Все':'Барлығы',
+'Учебная задача':'Оқу тапсырмасы','День на работе':'Жұмыстағы бір күн','Экскурсия':'Экскурсия',
+// tasks / city
+'Микро-задачи и пробы':'Микро-тапсырмалар мен сынақтар','Реальная задача на 1–2 часа от местной организации или однодневная проба. Заявка уходит наставнику, ответ придёт сюда же.':'Жергілікті ұйымнан 1–2 сағаттық нақты тапсырма немесе бір күндік сынақ. Өтінім тәлімгерге жіберіледі, жауабы осында келеді.',
+'Взять задачу':'Тапсырманы алу','Записаться на 1-дневную пробу':'1 күндік сынаққа жазылу','Заявка отправлена':'Өтінім жіберілді','наставник':'тәлімгер','Микро-задача':'Микро-тапсырма','Однодневная проба':'Бір күндік сынақ',
+'Совпало':'Сәйкес келді','твой интерес':'қызығушылығың','твои навыки':'дағдыларың','стиль работы':'жұмыс стилі','ценности':'құндылықтар','рядом с домом':'үйге жақын','Новое для тебя направление':'Сен үшін жаңа бағыт',
+'Пока организации не добавили задач в это направление. Загляни позже или посмотри биржу района.':'Әзірге ұйымдар бұл бағытқа тапсырма қоспады. Кейінірек кір немесе аудан биржасын қара.',
+'Пока здесь пусто':'Әзірге бос','Организации ещё не добавили задач. Как только появятся, они будут здесь.':'Ұйымдар әлі тапсырма қоспады. Пайда болған кезде осында көрінеді.',
+'Что город может дать прямо сейчас':'Қала дәл қазір не бере алады','Задачи, наставники и проекты района на платформе по направлениям. Твоё направление подсвечено.':'Платформадағы тапсырмалар, тәлімгерлер және аудан жобалары бағыттар бойынша. Сенің бағытың белгіленген.',
+'на платформе':'платформада','задач':'тапсырма','проектов района':'аудан жобасы','Встреч уже состоялось':'Өткен кездесулер','Повторных приглашений':'Қайта шақырулар',
+'Здесь есть с чего начать':'Мұнда бастауға болады','В твоём направлении в городе уже есть живые задачи и люди. Можно набрать опыт до выбора вуза, а потом решить, учиться здесь или в другом городе.':'Сенің бағытыңда қалада нақты тапсырмалар мен адамдар бар. ЖОО таңдамас бұрын тәжірибе жинап, кейін осында немесе басқа қалада оқуды шешуге болады.',
+'Немного, но можно попробовать':'Аз, бірақ байқап көруге болады','Возможностей пока немного, но их хватит, чтобы понять, твоё ли это. Уехать учиться — тоже нормальный выбор, а связи с наставниками останутся.':'Мүмкіндіктер әзірге аз, бірақ бұл сенікі ме, түсінуге жетеді. Оқуға кету — қалыпты таңдау, ал тәлімгерлермен байланыс сақталады.',
+'Пока почти пусто':'Әзірге бос дерлік','В этом направлении в городе пока мало точек входа на платформе. Это честная картина: можно учиться там, где сильнее школа, или начать с соседнего направления.':'Бұл бағытта платформада қалада кіру нүктелері әзірге аз. Бұл шынайы көрініс: мықты мектеп бар жерде оқуға немесе көрші бағыттан бастауға болады.',
+'Найти наставника':'Тәлімгер табу',
+// shadow
+'Тень специалиста на один день':'Бір күнге маман көлеңкесі','Наставник подбирается по стилю работы и ценностям. Выбери человека и время на 2–3 часа и получи свой чек-лист вопросов, чтобы не стоять в углу молча.':'Тәлімгер жұмыс стилі мен құндылықтар бойынша таңдалады. Адам мен 2–3 сағаттық уақытты таңда да, бұрышта үнсіз тұрмау үшін өз сұрақтар тізімін ал.',
+'Выбран':'Таңдалды','Выбрать':'Таңдау','День':'Күн','Время':'Уақыт','Твой чек-лист вопросов на смену':'Ауысымға арналған сұрақтар тізімің','Забронировать':'Брондау','Скопировать чек-лист':'Тізімді көшіру','Бронь уже отправлена':'Брон жіберілді',
+'Чек-лист скопирован':'Тізім көшірілді','Не удалось скопировать':'Көшіру мүмкін болмады','Наставники ещё не добавлены. Как только организации их добавят, они появятся здесь.':'Тәлімгерлер әлі қосылмаған. Ұйымдар қосқанда осында пайда болады.','Нет ближайших дат':'Жақын күндер жоқ',
+'пн':'дс','вт':'сс','ср':'ср','чт':'бс','пт':'жм','сб':'сн',
+// exchange
+'Биржа микро-проблем района':'Аудандағы шағын мәселелер биржасы','Бизнес, школы и НКО описывают небольшую проблему, а сайт разбивает её на спринт на 3–5 часов с готовым ТЗ. Возьми задачу и отправь владельцу мини-план решения.':'Бизнес, мектептер мен ҮЕҰ шағын мәселені сипаттайды, ал сайт оны дайын ТТ бар 3–5 сағаттық спринтке бөледі. Тапсырманы алып, иесіне шешімнің шағын жоспарын жібер.',
+'Фильтр':'Сүзгі','Готовое ТЗ':'Дайын ТТ','Заказчик':'Тапсырыс беруші','Задача':'Тапсырма','Результат':'Нәтиже','Срок':'Мерзім','Критерии приёмки':'Қабылдау критерийлері','Что нужно от заказчика':'Тапсырыс берушіден не керек',
+'можно за 1–2 дня':'1–2 күнде орындауға болады','Тексты, фото, 15 минут на старте и 15 минут на приёмку':'Мәтіндер, фото, басында 15 минут және қабылдауға 15 минут','Взять задачу в работу':'Тапсырманы жұмысқа алу','Отклик отправлен':'Жауап жіберілді','Спринт':'Спринт','ч':'сағ',
+'Задач этого типа пока нет':'Бұл түрдегі тапсырмалар әзірге жоқ',
+// mine
+'Здесь видно, что ответил наставник. Статус обновляется сам.':'Мұнда тәлімгердің жауабы көрінеді. Мәртебе өзі жаңарады.','На рассмотрении':'Қаралуда','Приняты':'Қабылданды','Отклонены':'Қабылданбады','Принята':'Қабылданды','Отклонена':'Қабылданбады','Новая':'Жаңа',
+'Встреча состоялась':'Кездесу өтті','Вас пригласили снова':'Сені қайта шақырды','Пригласили снова':'Қайта шақырылды','Ответ':'Жауап','Когда':'Қашан','Кому':'Кімге','Сообщить о проблеме':'Мәселе туралы хабарлау','Жалоба отправлена модератору':'Шағым модераторға жіберілді',
+'Чтобы отправлять заявки и видеть ответы, войди или зарегистрируйся. Это займёт минуту и не требует телефона.':'Өтінім жіберу және жауаптарды көру үшін кір немесе тіркел. Бір минут алады, телефон қажет емес.',
+'Здесь пока пусто. Пройди тест и возьми первую задачу.':'Әзірге бос. Тесттен өтіп, алғашқы тапсырманы ал.',
+// dialog
+'Отправить заявку':'Өтінім жіберу','Сообщение наставнику':'Тәлімгерге хабарлама','Мини-план решения для владельца (можно править)':'Иесіне арналған шешімнің шағын жоспары (өзгертуге болады)','Твой чек-лист (наставник увидит его заранее)':'Сенің сұрақтар тізімің (тәлімгер алдын ала көреді)',
+'Встреча проходит днём, в присутствии наставника, без трудового договора. Если что-то пойдёт не так, нажми «Сообщить о проблеме» в своих заявках.':'Кездесу күндіз, тәлімгердің қатысуымен, еңбек шартынсыз өтеді. Бір нәрсе дұрыс болмаса, өтінімдеріңде «Мәселе туралы хабарлау» батырмасын бас.',
+'Родители или опекуны знают о заявке и согласны':'Ата-ана немесе қамқоршылар өтінім туралы біледі және келіседі','Нужно согласие родителей':'Ата-ананың келісімі керек',
+'Не удалось отправить. Попробуйте ещё раз':'Жіберу мүмкін болмады. Қайта көріңіз',
+'Здравствуйте! Хочу выполнить задачу. Удобно после уроков.':'Сәлеметсіз бе! Тапсырманы орындағым келеді. Сабақтан кейін ыңғайлы.','Здравствуйте! Хочу провести один день у вас и посмотреть, как устроена работа.':'Сәлеметсіз бе! Сіздерде бір күн өткізіп, жұмыс қалай құрылғанын көргім келеді.',
+'Мой план':'Менің жоспарым','Готов(а) начать в ближайшие выходные.':'Жақын демалыста бастауға дайынмын.',
+'Что случилось?':'Не болды?','Сообщение увидит только модератор платформы, не организация.':'Хабарламаны ұйым емес, тек платформа модераторы көреді.',
+// partner
+'Входящие заявки':'Кіріс өтінімдер','Примите заявку и напишите, когда и куда прийти. После встречи отметьте, что она состоялась, и при желании пригласите ученика снова.':'Өтінімді қабылдап, қашан және қайда келу керегін жазыңыз. Кездесуден кейін оның өткенін белгілеп, қаласаңыз оқушыны қайта шақырыңыз.',
+'Безопасный формат для подростков: учебная задача, экскурсия или день на работе рядом с наставником, без трудового договора, в рабочее время и в присутствии взрослых сотрудников.':'Жасөспірімдерге қауіпсіз формат: оқу тапсырмасы, экскурсия немесе тәлімгердің жанында жұмыстағы бір күн, еңбек шартынсыз, жұмыс уақытында және ересек қызметкерлердің қатысуымен.',
+'Новые':'Жаңа','Принятые':'Қабылданған','Отклонённые':'Қабылданбаған','Состоялись':'Өткен','новых':'жаңа','принято':'қабылданды','состоялось встреч':'кездесу өтті','пригласили снова':'қайта шақырылды',
+'Принять':'Қабылдау','Отклонить':'Қабылдамау','Отметить: встреча состоялась':'Белгілеу: кездесу өтті','Пригласить снова':'Қайта шақыру','Ваш ответ':'Сіздің жауабыңыз','Ответ ученику':'Оқушыға жауап','Например: ждём во вторник в 15:00, адрес…':'Мысалы: сейсенбі 15:00-де күтеміз, мекенжай…',
+'Новых заявок нет. Как только ученик откликнется, она появится здесь.':'Жаңа өтінім жоқ. Оқушы жауап бергенде осында пайда болады.','В этом разделе пусто':'Бұл бөлім бос',
+'Заявка принята, ученик увидит ответ':'Өтінім қабылданды, оқушы жауапты көреді','Заявка отклонена':'Өтінім қабылданбады','Сохранено':'Сақталды','Не удалось сохранить':'Сақтау мүмкін болмады',
+'Ученики увидят его в подборке, если оно совпадёт с их интересами.':'Егер ол қызығушылықтарына сәйкес келсе, оқушылар оны іріктеуде көреді.',
+'Ваши предложения':'Сіздің ұсыныстарыңыз','Вы ещё ничего не добавили':'Сіз әлі ештеңе қоспадыңыз','Снять с публикации':'Жариялаудан алу','Снято с публикации':'Жариялаудан алынды','Опубликовано':'Жарияланды',
+'Тень специалиста (наставник)':'Маман көлеңкесі (тәлімгер)','Проблема на бирже':'Биржадағы мәселе',
+'Что нужно сделать ученику':'Оқушы не істеуі керек','Например: найти 3 ошибки в нашем приложении':'Мысалы: қосымшамыздан 3 қате табу','Сколько времени':'Қанша уақыт','Направление':'Бағыт','Формат':'Формат','Какие навыки пригодятся':'Қандай дағдылар керек',
+'Как устроена работа':'Жұмыс қалай құрылған','Что ценно в этой работе':'Бұл жұмыста не құнды','Специалист: имя и должность':'Маман: аты және лауазымы','Например: Ерлан, инженер-энергетик':'Мысалы: Ерлан, энергетик-инженер','Чем занимается, в двух словах':'Немен айналысады, қысқаша',
+'Стиль работы':'Жұмыс стилі','С чем работа':'Немен жұмыс істейді','Дни недели':'Апта күндері','Часы':'Сағаттар','Что нужно':'Не керек','Опишите проблему в 1–2 предложениях':'Мәселені 1–2 сөйлеммен сипаттаңыз','Клиенты не знают, когда мы работаем…':'Клиенттер қашан жұмыс істейтінімізді білмейді…','Опубликовать':'Жариялау',
+'Разместите первое предложение, и ученики начнут откликаться.':'Алғашқы ұсынысты жариялаңыз, оқушылар жауап бере бастайды.','Вы принимаете заявки как':'Сіз өтінімдерді қабылдайсыз:',
+'Жалобы учеников':'Оқушылардың шағымдары','Видны только владельцу платформы.':'Тек платформа иесіне көрінеді.','Жалоб нет':'Шағым жоқ',
+'Заявки синхронизируются между учениками и организациями':'Өтінімдер оқушылар мен ұйымдар арасында синхрондалады','Данные хранятся в этом браузере':'Деректер осы браузерде сақталады','от':'кімнен','класс':'сынып'
+};
+Object.assign(KK,{
+'Что сказали школьники Караганды':'Қарағанды оқушылары не айтты','Онлайн-опрос в декабре 2026 года: 5 учеников 7, 9 и 10 классов. Выборка маленькая и не репрезентативная, это первый замер, а не вывод обо всех.':'2026 жылғы желтоқсандағы онлайн-сауалнама: 7, 9 және 10-сыныптың 5 оқушысы. Іріктеме шағын әрі репрезентативті емес, бұл бәрі туралы қорытынды емес, алғашқы өлшем.',
+'Что мы сделали по ответам':'Жауаптар бойынша не істедік','не было ни одного знакомства с местной организацией за год':'бір жыл ішінде жергілікті ұйыммен бірде-бір танысуы болмаған','из 5 планируют остаться в Караганде':'5 оқушының Қарағандыда қалуды жоспарлайтыны','знает примерную зарплату по трём профессиям в городе':'қаладағы үш мамандықтың шамамен жалақысын біледі','родителей говорят «решай сам»':'ата-анасы «өзің шеш» дейді',
+'Знакомство с местной организацией за 12 месяцев':'Соңғы 12 айда жергілікті ұйыммен танысу','Почему думают уехать':'Неге кетуді ойлайды','Что мешает попробовать':'Байқап көруге не кедергі','Что нужно, чтобы доверять сайту':'Сайтқа сену үшін не керек','из 5':'5-тен',
+'Ничего из этого':'Ешқайсысы болған жоқ','Разговор со специалистом':'Маманмен сөйлесу','Мини-задача для организации':'Ұйым үшін шағын тапсырма','Волонтёрство':'Еріктілік','Летняя работа или практика':'Жазғы жұмыс немесе практика',
+'Мало карьерного роста':'Мансаптық өсу аз','Не знаю возможностей города':'Қаладағы мүмкіндіктерді білмеймін','Родители советуют уехать':'Ата-анам кетуге кеңес береді','Нужного вуза здесь нет':'Керек оқу орны осында жоқ','Слабая инфраструктура':'Инфрақұрылым әлсіз','Не хватает рабочих мест':'Жұмыс орындары жетпейді','Нравится большой город':'Үлкен қала ұнайды','Низкие зарплаты':'Жалақы төмен',
+'Не знаю, куда идти':'Қайда барарымды білмеймін','Думаю, меня не возьмут':'Мені алмайды деп ойлаймын','Страшно или неловко':'Қорқамын немесе ыңғайсызданамын','Далеко добираться':'Жол алыс','Нет времени':'Уақыт жоқ','Неинтересно':'Қызық емес','Родители не разрешают':'Ата-анам рұқсат бермейді',
+'Можно смотреть без регистрации':'Тіркелмей-ақ қарауға болады','Организация проверена':'Ұйым тексерілген','Иду в группе, а не один':'Жалғыз емес, топпен барамын','Можно пожаловаться':'Шағым жазуға болады','Родители в курсе':'Ата-анам біледі','Не просят номер телефона':'Телефон нөмірін сұрамайды',
+'Тест и подборка открыты без регистрации':'Тест пен іріктеу тіркелусіз ашық','Вход нужен только для заявки, и он без телефона.':'Кіру тек өтінім үшін керек, телефонсыз.',
+'Значок «Организация проверена»':'«Ұйым тексерілген» белгісі','Проверку отмечает модератор платформы, непроверенные видно сразу.':'Тексеруді платформа модераторы белгілейді, тексерілмегендері бірден көрінеді.',
+'Можно прийти с другом или группой':'Досыңмен немесе топпен келуге болады','В заявке есть отметка, и организация её видит. Есть формат «Экскурсия группой».':'Өтінімде белгі бар, ұйым оны көреді. «Топпен экскурсия» форматы бар.',
+'Подбор рядом с домом и «опыт не нужен»':'Үйге жақын іріктеу және «тәжірибе қажет емес»','Отвечает на «не знаю, куда идти», «далеко» и «меня не возьмут».':'«Қайда барарымды білмеймін», «алыс» және «мені алмайды» деген жауаптарға жауап.',
+'Кнопка «Сообщить о проблеме»':'«Мәселе туралы хабарлау» батырмасы','Жалобу видит только модератор, не организация.':'Шағымды ұйым емес, тек модератор көреді.',
+'Показатель, который меняем':'Өзгертетін көрсеткіш','Доля учеников с реальным контактом с местной организацией. Исходное значение по опросу: 2 из 5 (40%). Сайт считает каждую состоявшуюся встречу и повторное приглашение.':'Жергілікті ұйыммен нақты байланысы бар оқушылар үлесі. Сауалнама бойынша бастапқы мән: 5-тен 2 (40%). Сайт әр өткен кездесуді және қайта шақыруды санайды.',
+'Слова учеников':'Оқушылардың сөзі',
+'Опыт не нужен: задачи рассчитаны на школьников.':'Тәжірибе қажет емес: тапсырмалар оқушыларға арналған.',
+'Хочу прийти с другом или группой':'Досыммен немесе топпен келгім келеді','С другом или группой':'Досымен немесе топпен','Экскурсия группой':'Топпен экскурсия',
+'Организация проверена ':'Ұйым тексерілген ','Ещё не проверена':'Әлі тексерілмеген','Отметить проверенной':'Тексерілген деп белгілеу'
+});
+let lang=(()=>{try{return localStorage.getItem('sp_lang')||'ru'}catch(e){return 'ru'}})();
+const t=s=>lang==='kk'&&KK[s]!==undefined?KK[s]:s;
+
+const F={it:'IT и программы',med:'Медицина',eng:'Инженерия и производство',biz:'Бизнес и сервис',media:'Медиа и дизайн',eco:'Экология и аграрка',edu:'Образование'};
+const Q={
+ f:[['it','Компьютеры и программы'],['med','Здоровье и люди'],['eng','Техника и механизмы'],['biz','Бизнес и деньги'],['media','Видео, дизайн, тексты'],['eco','Природа и экология'],['edu','Учить и объяснять']],
+ s:[['pc','Уверенно работаю за компьютером'],['math','Считать и разбираться в цифрах'],['draw','Рисовать, монтировать'],['talk','Говорить с людьми'],['hands','Делать руками'],['write','Писать тексты']],
+ w:[['team','В команде, в движении'],['solo','Спокойно и сосредоточенно'],['mix','По-разному']],
+ o:[['people','С людьми'],['things','С техникой и вещами'],['ideas','С данными и идеями']],
+ v:[['help','Помогать людям'],['money','Доход и рост'],['create','Создавать новое'],['stable','Стабильность'],['city','Чтобы город стал лучше']]
+};
+const AREAS=['Центр (Казыбек би)','Юго-Восток','Майкудук','Пришахтинск','Михайловка','Федоровка','Сортировка'];
+const SLOTS=['09:00–11:00','11:00–14:00','14:00–16:00','15:00–18:00'];
+const DAYS=[[1,'пн'],[2,'вт'],[3,'ср'],[4,'чт'],[5,'пт'],[6,'сб']];
+const FMT=['Учебная задача','День на работе','Экскурсия группой'];
+const HRS=['1','1,5','2'];
+const PT={site:'Сайт-визитка',menu:'Меню',reels:'Рилс / видео',table:'Таблица учёта',poster:'Афиша и пост'};
+const SPR={
+ site:{f:'it',s:[['Собрать у владельца тексты, фото, часы работы и адрес',0.5],['Набросать структуру на 1 экран: кто вы, услуги, контакты, карта',0.5],['Собрать страницу в Tilda или Google Sites',2],['Проверить на телефоне и исправить',0.5],['Передать ссылку и инструкцию, как менять текст',0.5]],res:'Работающая страница по ссылке, видна с телефона',acc:['Открывается с телефона за 3 секунды','Есть часы работы, адрес, контакт','Владелец сам может поменять текст']},
+ menu:{f:'media',s:[['Переписать все позиции и цены, уточнить хиты',0.5],['Сгруппировать по разделам, выбрать шрифт и цвета',0.5],['Сверстать меню в Canva для печати и для соцсетей',2],['Показать владельцу и внести правки',0.5],['Отдать PDF для печати и картинку для соцсетей',0.5]],res:'Меню А4 для печати и квадрат для соцсетей',acc:['Цены совпадают с кассой','Читается с расстояния 1 метра','Есть файл для правок']},
+ reels:{f:'media',s:[['Придумать сценарий на 30 секунд из 5 кадров',0.5],['Согласовать с владельцем, что снимать',0.5],['Снять кадры на телефон при дневном свете',1],['Смонтировать в CapCut с субтитрами и свободной музыкой',1.5],['Отдать видео и текст для поста',0.5]],res:'Вертикальное видео 30–45 секунд с субтитрами',acc:['Главная мысль понятна без звука','Нет музыки с чужими правами','Есть призыв к действию в конце']},
+ table:{f:'it',s:[['Расспросить, что сейчас записывают и где путаница',0.5],['Спроектировать столбцы и выпадающие списки',0.5],['Собрать Google Таблицу с формулами и фильтрами',2],['Перенести 10 записей для проверки',0.5],['Показать владельцу, как пользоваться',0.5]],res:'Google Таблица с понятной формой и итогами',acc:['Новая запись вносится за 30 секунд','Итоги считаются сами','Владелец пользуется без помощи']},
+ poster:{f:'media',s:[['Собрать факты: что, где, когда, для кого',0.5],['Сделать 2 эскиза и выбрать с заказчиком',1],['Сверстать афишу А3 и пост в Canva',1.5],['Написать текст на казахском и русском',0.5],['Отдать файлы для печати и публикации',0.5]],res:'Афиша А3 и пост на двух языках',acc:['Дата и место видны с 3 метров','Текст без ошибок','Оба языка']}
+};
+Object.assign(KK,{
+'Собрать у владельца тексты, фото, часы работы и адрес':'Иесінен мәтін, фото, жұмыс уақыты мен мекенжайды жинау','Набросать структуру на 1 экран: кто вы, услуги, контакты, карта':'1 экранға құрылым жасау: кім сіз, қызметтер, байланыс, карта','Собрать страницу в Tilda или Google Sites':'Tilda немесе Google Sites-та бет жинау','Проверить на телефоне и исправить':'Телефонда тексеріп, түзету','Передать ссылку и инструкцию, как менять текст':'Сілтеме мен мәтінді өзгерту нұсқаулығын беру','Работающая страница по ссылке, видна с телефона':'Сілтеме бойынша жұмыс істейтін бет, телефоннан көрінеді','Открывается с телефона за 3 секунды':'Телефоннан 3 секундта ашылады','Есть часы работы, адрес, контакт':'Жұмыс уақыты, мекенжай, байланыс бар','Владелец сам может поменять текст':'Иесі мәтінді өзі өзгерте алады',
+'Переписать все позиции и цены, уточнить хиты':'Барлық позиция мен бағаны жазып, хиттерді нақтылау','Сгруппировать по разделам, выбрать шрифт и цвета':'Бөлімдерге топтап, қаріп пен түсті таңдау','Сверстать меню в Canva для печати и для соцсетей':'Canva-да басып шығаруға және әлеуметтік желіге мәзір жасау','Показать владельцу и внести правки':'Иесіне көрсетіп, түзетулер енгізу','Отдать PDF для печати и картинку для соцсетей':'Басып шығаруға PDF және әлеуметтік желіге сурет беру','Меню А4 для печати и квадрат для соцсетей':'Басып шығаруға А4 мәзір және әлеуметтік желіге шаршы сурет','Цены совпадают с кассой':'Бағалар кассамен сәйкес','Читается с расстояния 1 метра':'1 метрден оқылады','Есть файл для правок':'Түзетуге арналған файл бар',
+'Придумать сценарий на 30 секунд из 5 кадров':'5 кадрдан тұратын 30 секундтық сценарий ойлап табу','Согласовать с владельцем, что снимать':'Не түсіретінін иесімен келісу','Снять кадры на телефон при дневном свете':'Күндізгі жарықта телефонға түсіру','Смонтировать в CapCut с субтитрами и свободной музыкой':'CapCut-та субтитр және еркін музыкамен монтаждау','Отдать видео и текст для поста':'Видео мен пост мәтінін беру','Вертикальное видео 30–45 секунд с субтитрами':'Субтитрлі 30–45 секундтық тік видео','Главная мысль понятна без звука':'Негізгі ой дыбыссыз түсінікті','Нет музыки с чужими правами':'Басқаның құқығы бар музыка жоқ','Есть призыв к действию в конце':'Соңында әрекетке шақыру бар',
+'Расспросить, что сейчас записывают и где путаница':'Қазір не жазылатынын және қай жерде шатасу барын сұрау','Спроектировать столбцы и выпадающие списки':'Бағандар мен ашылмалы тізімдерді жобалау','Собрать Google Таблицу с формулами и фильтрами':'Формулалар мен сүзгілері бар Google кестесін жасау','Перенести 10 записей для проверки':'Тексеру үшін 10 жазбаны көшіру','Показать владельцу, как пользоваться':'Иесіне қалай қолдану керегін көрсету','Google Таблица с понятной формой и итогами':'Түсінікті формасы мен қорытындысы бар Google кесте','Новая запись вносится за 30 секунд':'Жаңа жазба 30 секундта енгізіледі','Итоги считаются сами':'Қорытынды өзі есептеледі','Владелец пользуется без помощи':'Иесі көмексіз қолданады',
+'Собрать факты: что, где, когда, для кого':'Деректерді жинау: не, қайда, қашан, кімге','Сделать 2 эскиза и выбрать с заказчиком':'2 эскиз жасап, тапсырыс берушімен таңдау','Сверстать афишу А3 и пост в Canva':'Canva-да А3 афиша мен пост жасау','Написать текст на казахском и русском':'Қазақ және орыс тілінде мәтін жазу','Отдать файлы для печати и публикации':'Басып шығаруға және жариялауға файл беру','Афиша А3 и пост на двух языках':'Екі тілдегі А3 афиша және пост','Дата и место видны с 3 метров':'Күні мен орны 3 метрден көрінеді','Текст без ошибок':'Мәтін қатесіз','Оба языка':'Екі тіл де'
+});
+const QS={
+ base:['Как выглядел ваш путь от школы до этой работы? Что бы вы сделали иначе?','Какие школьные предметы вам реально пригодились?','Что самое трудное в вашей работе и что самое приятное?','Сколько примерно получает новичок и опытный специалист в нашем городе?','Можно ли расти в этой профессии, не уезжая из города?'],
+ it:['Какие технологии вы используете каждый день и с чего начать учить?','Как выглядит задача от появления до запуска в работу?'],
+ med:['Сколько лет учиться до самостоятельной работы и где лучше учиться?','Как вы справляетесь с ответственностью за здоровье людей?'],
+ eng:['Какие правила безопасности здесь самые важные и почему?','Какие расчёты инженер делает вручную, а какие на компьютере?'],
+ biz:['Откуда взяли деньги на старт и когда бизнес вышел в плюс?','Какая ошибка стоила вам дороже всего?'],
+ media:['Как найти первых заказчиков без портфолио?','Сколько времени уходит на один ролик или макет?'],
+ eco:['Какие данные о природе вы собираете и кто их использует?','Какие экологические проблемы города самые острые?'],
+ edu:['Как заинтересовать ученика, которому скучно?','Что даёт вам эта работа, кроме зарплаты?'],
+ team:['Можно мне поучаствовать в планёрке или разговоре с коллегами?'],solo:['Можно посмотреть, как вы ведёте одну задачу от начала до конца?'],mix:['Какая часть дня у вас командная, а какая в одиночку?'],
+ help:['Был ли случай, когда вы почувствовали, что реально помогли человеку?'],money:['Какие навыки сильнее всего поднимают доход в вашей сфере?'],create:['Что вы создали сами, чем гордитесь?'],stable:['Насколько стабильна эта работа в городе через 5–10 лет?'],city:['Как ваша работа меняет город?']
+};
+Object.assign(KK,{
+'Как выглядел ваш путь от школы до этой работы? Что бы вы сделали иначе?':'Мектептен осы жұмысқа дейінгі жолыңыз қандай болды? Нені басқаша істер едіңіз?','Какие школьные предметы вам реально пригодились?':'Қай мектеп пәндері шынымен пайдалы болды?','Что самое трудное в вашей работе и что самое приятное?':'Жұмысыңыздағы ең қиыны не, ең жағымдысы не?','Сколько примерно получает новичок и опытный специалист в нашем городе?':'Біздің қалада жаңа бастаған және тәжірибелі маман шамамен қанша алады?','Можно ли расти в этой профессии, не уезжая из города?':'Қаладан кетпей-ақ бұл мамандықта өсуге бола ма?',
+'Какие технологии вы используете каждый день и с чего начать учить?':'Күнде қандай технологияларды қолданасыз және оқуды неден бастау керек?','Как выглядит задача от появления до запуска в работу?':'Тапсырма пайда болғаннан іске қосылғанға дейін қалай өтеді?','Сколько лет учиться до самостоятельной работы и где лучше учиться?':'Өз бетімен жұмыс істегенге дейін неше жыл оқу керек және қайда оқыған жақсы?','Как вы справляетесь с ответственностью за здоровье людей?':'Адамдардың денсаулығы үшін жауапкершілікті қалай көтересіз?',
+'Какие правила безопасности здесь самые важные и почему?':'Мұнда қандай қауіпсіздік ережелері ең маңызды және неге?','Какие расчёты инженер делает вручную, а какие на компьютере?':'Инженер қандай есептерді қолмен, қандайын компьютерде жасайды?','Откуда взяли деньги на старт и когда бизнес вышел в плюс?':'Бастауға ақшаны қайдан алдыңыз және бизнес қашан пайдаға шықты?','Какая ошибка стоила вам дороже всего?':'Қай қателік сізге ең қымбатқа түсті?',
+'Как найти первых заказчиков без портфолио?':'Портфолиосыз алғашқы тапсырыс берушілерді қалай табуға болады?','Сколько времени уходит на один ролик или макет?':'Бір роликке немесе макетке қанша уақыт кетеді?','Какие данные о природе вы собираете и кто их использует?':'Табиғат туралы қандай деректер жинайсыз және оларды кім қолданады?','Какие экологические проблемы города самые острые?':'Қаланың қай экологиялық мәселелері ең өткір?',
+'Как заинтересовать ученика, которому скучно?':'Зерігіп отырған оқушыны қалай қызықтыруға болады?','Что даёт вам эта работа, кроме зарплаты?':'Бұл жұмыс сізге жалақыдан басқа не береді?','Можно мне поучаствовать в планёрке или разговоре с коллегами?':'Жоспарлау жиналысына немесе әріптестермен әңгімеге қатыса аламын ба?','Можно посмотреть, как вы ведёте одну задачу от начала до конца?':'Бір тапсырманы басынан аяғына дейін қалай орындайтыныңызды көруге бола ма?','Какая часть дня у вас командная, а какая в одиночку?':'Күннің қай бөлігі командада, қайсысы жалғыз өтеді?',
+'Был ли случай, когда вы почувствовали, что реально помогли человеку?':'Адамға шынымен көмектескеніңізді сезінген жағдай болды ма?','Какие навыки сильнее всего поднимают доход в вашей сфере?':'Сіздің салада қай дағдылар табысты ең көп арттырады?','Что вы создали сами, чем гордитесь?':'Өзіңіз не жасадыңыз, немен мақтанасыз?','Насколько стабильна эта работа в городе через 5–10 лет?':'5–10 жылдан кейін бұл жұмыс қалада қаншалықты тұрақты?','Как ваша работа меняет город?':'Сіздің жұмысыңыз қаланы қалай өзгертеді?'
+});
+
+
+const SURV=[
+ ['Знакомство с местной организацией за 12 месяцев',[['Ничего из этого',3],['Разговор со специалистом',1],['Мини-задача для организации',1],['Волонтёрство',1],['Летняя работа или практика',1]]],
+ ['Почему думают уехать',[['Мало карьерного роста',3],['Не знаю возможностей города',3],['Родители советуют уехать',3],['Нужного вуза здесь нет',3],['Слабая инфраструктура',2],['Не хватает рабочих мест',1],['Нравится большой город',1],['Низкие зарплаты',0]]],
+ ['Что мешает попробовать',[['Не знаю, куда идти',2],['Думаю, меня не возьмут',2],['Страшно или неловко',2],['Далеко добираться',2],['Нет времени',2],['Неинтересно',2],['Родители не разрешают',1]]],
+ ['Что нужно, чтобы доверять сайту',[['Можно смотреть без регистрации',4],['Организация проверена',3],['Иду в группе, а не один',2],['Можно пожаловаться',2],['Родители в курсе',1],['Не просят номер телефона',0]]]
+];
+const DONE=[['Тест и подборка открыты без регистрации','Вход нужен только для заявки, и он без телефона.'],['Значок «Организация проверена»','Проверку отмечает модератор платформы, непроверенные видно сразу.'],['Можно прийти с другом или группой','В заявке есть отметка, и организация её видит. Есть формат «Экскурсия группой».'],['Подбор рядом с домом и «опыт не нужен»','Отвечает на «не знаю, куда идти», «далеко» и «меня не возьмут».'],['Кнопка «Сообщить о проблеме»','Жалобу видит только модератор, не организация.']];
+// Настоящие слова респондентов: {text:'...', who:'10 класс', lang:'kk'|'ru'}. Пусто — блок скрыт.
+const QUOTES=[];
+function renderSurvey(){
+ $('#svKpi').innerHTML=`<div class="hot"><strong>3 / 5</strong>${t('не было ни одного знакомства с местной организацией за год')}</div><div><strong>0 / 5</strong>${t('из 5 планируют остаться в Караганде').replace(/^из 5 |^5 оқушының /,'')}</div><div><strong>1 / 5</strong>${t('знает примерную зарплату по трём профессиям в городе')}</div><div><strong>3 / 5</strong>${t('родителей говорят «решай сам»')}</div>`;
+ $('#svBars').innerHTML=SURV.map(([q,rows])=>`<article class="card"><h3>${t(q)}</h3><div class="bars">${rows.map(([l,n])=>`<div class="bar"><span>${t(l)}</span><i class="${n>=3?'hi':''}" style="width:${Math.max(3,n/5*100)}%;background:${n>=3?'var(--coral)':'var(--blue)'}"></i><em>${n}</em></div>`).join('')}</div></article>`).join('');
+ $('#svDone').innerHTML=DONE.map(([h,p])=>`<article class="card"><h3>${t(h)}</h3><p style="margin:0">${t(p)}</p></article>`).join('')+`<article class="card" style="background:var(--blue);color:#fff;border:0"><h3>${t('Показатель, который меняем')}</h3><p style="margin:0">${t('Доля учеников с реальным контактом с местной организацией. Исходное значение по опросу: 2 из 5 (40%). Сайт считает каждую состоявшуюся встречу и повторное приглашение.')}</p></article>`;
+ $('#quotes').innerHTML=QUOTES.length?`<h3 style="margin-top:28px">${t('Слова учеников')}</h3><div class="cards">${QUOTES.map(x=>`<blockquote class="qt" lang="${esc(x.lang)}"><p>«${esc(x.text)}»</p><div class="meta">${esc(x.who)}</div></blockquote>`).join('')}</div>`:''}
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const toast=s=>{const el=$('#toast');el.textContent=s;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',3500)};
+const hrs=h=>String(h).replace('.',',');
+const loc=()=>lang==='kk'?'kk-KZ':'ru-RU';
+const MKK=['қаңтар','ақпан','наурыз','сәуір','мамыр','маусым','шілде','тамыз','қыркүйек','қазан','қараша','желтоқсан'];
+const dm=x=>lang==='kk'?x.getDate()+' '+MKK[x.getMonth()]:x.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+const fmt=ts=>{const x=new Date(ts);return dm(x)+', '+String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')};
+let note='';const setNote=s=>{note=s;$('#storeNote').textContent=t(s)};
+const lab=(q,v)=>t((Q[q].find(x=>x[0]===v)||[,''])[1]);
+
+let A=ls.get('sp_answers',{f:[],s:[],w:[],o:[],v:[],d:AREAS[0]});
+let selM=null,selDay=null,selSlot=null,exType='all',myTab='all',inTab='new',authMode='in',authRole='student',showAuth=false,afterAuth=null,kind='task';
+let db=null,useDb=false,me=null,isOwner=false,reqs=[],offers=[],complaints=[];
+
+// ---------- storage ----------
+const L={get:k=>ls.get('sp3_'+k,[]),set:(k,v)=>ls.set('sp3_'+k,v),accs:()=>ls.get('sp3_accs',{})};
+function switchLocal(){if(!useDb)return;useDb=false;reqs=L.get('reqs');offers=L.get('offers');complaints=L.get('compl');setNote('Данные хранятся в этом браузере');renderData()}
+async function dbw(fn,local){if(useDb){try{await fn();return}catch(e){if(e&&e.code==='invalid_argument')switchLocal();else throw e}}local()}
+async function getAcc(login){if(useDb){const s=await db.doc('accounts/'+login).get();return s.exists?s.data():null}return L.accs()[login]||null}
+const putAcc=a=>dbw(()=>db.doc('accounts/'+a.login).set(a),()=>{const m=L.accs();m[a.login]=a;ls.set('sp3_accs',m)});
+const localPut=(k,arr,setter)=>(o)=>{const a=L.get(k).filter(x=>x.id!==o.id);a.unshift(o);L.set(k,a);setter(a);renderData()};
+const putReq=r=>dbw(()=>db.doc('requests/'+r.id).set(r),()=>localPut('reqs',0,a=>reqs=a)(r));
+const patchReq=(id,p)=>dbw(()=>db.doc('requests/'+id).update(p),()=>{const a=L.get('reqs'),r=a.find(x=>x.id===id);if(r)Object.assign(r,p);L.set('reqs',a);reqs=a;renderData()});
+const putOffer=o=>dbw(()=>db.doc('offers/'+o.id).set(o),()=>localPut('offers',0,a=>offers=a)(o));
+const patchOffer=(id,p)=>dbw(()=>db.doc('offers/'+id).update(p),()=>{const a=L.get('offers'),o=a.find(x=>x.id===id);if(o)Object.assign(o,p);L.set('offers',a);offers=a;renderData()});
+const delOffer=id=>dbw(()=>db.doc('offers/'+id).delete(),()=>{const a=L.get('offers').filter(x=>x.id!==id);L.set('offers',a);offers=a;renderData()});
+const putCompl=c=>dbw(()=>db.doc('complaints/'+c.id).set(c),()=>localPut('compl',0,a=>complaints=a)(c));
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+const ready=(async()=>{
+ try{db=await Promise.race([window.claude?.use?.('db'),new Promise(r=>setTimeout(()=>r(null),10000))])}catch(e){db=null}
+ if(db){try{const u=await claude.use('user');if(u){if(await u.can('data.write')===false)db=null;try{isOwner=!!(await u.isOwner())}catch(e){}}}catch(e){}}
+ if(db){useDb=true;setNote('Заявки синхронизируются между учениками и организациями');
+  try{
+   db.collection('requests').orderBy('ts','desc').onSnapshot(s=>{reqs=s.docs.map(d=>d.data());renderData()},()=>{});
+   db.collection('offers').orderBy('ts','desc').onSnapshot(s=>{offers=s.docs.map(d=>d.data());renderData()},()=>{});
+   if(isOwner)db.collection('complaints').orderBy('ts','desc').onSnapshot(s=>{complaints=s.docs.map(d=>d.data());renderData()},()=>{});
+  }catch(e){}
+ }else{reqs=L.get('reqs');offers=L.get('offers');complaints=L.get('compl');setNote('Данные хранятся в этом браузере')}
+ const s=ls.get('sp_sess',null);if(s&&s.login){try{me=await getAcc(s.login)}catch(e){me=null}}
+ route();renderData();
+})();
+addEventListener('storage',e=>{if(!useDb&&e.key&&e.key.startsWith('sp3_')){reqs=L.get('reqs');offers=L.get('offers');complaints=L.get('compl');renderData()}});
+
+// ---------- i18n for fixed text ----------
+const TN=[];
+(function collect(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const s=n.nodeValue.trim();if(s&&KK[s]!==undefined)TN.push([n,n.nodeValue,s])}
+ for(const el of $$('[placeholder]'))el.dataset.ph=el.placeholder;for(const el of $$('[aria-label]'))el.dataset.al=el.getAttribute('aria-label')})(document.body);
+function applyLang(){document.documentElement.lang=lang==='kk'?'kk':'ru';
+ for(const [n,orig,s] of TN)n.nodeValue=lang==='kk'?orig.replace(s,KK[s]):orig;
+ for(const el of $$('[data-ph]'))el.placeholder=t(el.dataset.ph);for(const el of $$('[data-al]'))el.setAttribute('aria-label',t(el.dataset.al));
+ $('#lang').textContent=lang==='kk'?'Русский':'Қазақша';if(note)$('#storeNote').textContent=t(note);$('#lang').lang=lang==='kk'?'ru':'kk';
+ fillSelects();buildChips();renderAuth();renderForm();renderSurvey();route(true);renderData()}
+
+// ---------- selects & chips ----------
+function fillSelects(){const opt=(v,l,cur)=>`<option value="${esc(v)}"${v===cur?' selected':''}>${esc(l)}</option>`;
+ for(const id of ['district','aArea']){const el=$('#'+id),cur=el.value||(id==='district'?A.d:AREAS[0]);el.innerHTML=AREAS.map(a=>opt(a,t(a),cur)).join('')}}
+function buildChips(){for(const el of $$('#quiz .chips')){const q=el.dataset.q,max=+el.dataset.max;
+ el.innerHTML=Q[q].map(([v,l])=>`<label><input type="${max===1?'radio':'checkbox'}" name="q_${q}" value="${v}"${(A[q]||[]).includes(v)?' checked':''}>${t(l)}</label>`).join('')}}
+for(const el of $$('#quiz .chips'))el.addEventListener('change',e=>{const q=el.dataset.q,max=+el.dataset.max,ch=$$(`input[name=q_${q}]:checked`);if(max>1&&ch.length>max){e.target.checked=false;$('#qHint').textContent=t('Здесь можно выбрать не больше')+' '+max}else $('#qHint').textContent=''});
+function readQuiz(){const r={};for(const q of Object.keys(Q))r[q]=$$(`input[name=q_${q}]:checked`).map(i=>i.value);r.d=$('#district').value;return r}
+
+// ---------- auth ----------
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function renderAuth(){const st=authRole==='student',up=authMode==='up';
+ $('#authTitle').textContent=t(st?(up?'Регистрация ученика':'Вход для ученика'):(up?'Регистрация организации':'Вход для организации'));
+ $('#authSub').textContent=t(st?'Войди, чтобы отправить заявку и видеть ответы наставников.':'Войдите, чтобы добавлять предложения и принимать заявки учеников.');
+ for(const [id,m] of [['#amIn','in'],['#amUp','up']]){$(id).className='sm'+(authMode===m?' blue':' ghost');$(id).setAttribute('aria-pressed',authMode===m)}
+ $('#upFields').classList.toggle('hidden',!up);$('#upStudent').classList.toggle('hidden',!st);$('#upPartner').classList.toggle('hidden',st);
+ $('#aBtn').textContent=t(up?'Создать аккаунт':'Войти');$('#aPass').autocomplete=up?'new-password':'current-password';$('#aErr').textContent=''}
+$('#authForm').addEventListener('submit',async e=>{e.preventDefault();const err=$('#aErr');err.textContent='';
+ const login=$('#aLogin').value.trim().toLowerCase(),pass=$('#aPass').value;
+ if(!/^[a-z0-9_.-]{3,30}$/.test(login)){err.textContent=t('Логин: от 3 до 30 символов, латиница, цифры, точка, дефис');return}
+ if(pass.length<6){err.textContent=t('Пароль должен быть не короче 6 символов');return}
+ $('#aBtn').disabled=true;
+ try{await ready;const hash=await sha(login+':'+pass);let acc=await getAcc(login);
+  if(authMode==='in'){
+   if(!acc||acc.hash!==hash){err.textContent=t('Неверный логин или пароль');return}
+   if(acc.role!==authRole){err.textContent=t(acc.role==='student'?'Это аккаунт ученика. Войдите на сайте для учеников.':'Это аккаунт организации. Войдите на сайте для организаций.');return}
+  }else{
+   if(acc){err.textContent=t('Такой логин уже занят');return}
+   if(authRole==='student'){const nick=$('#aNick').value.trim();if(!nick){err.textContent=t('Заполните все поля');return}acc={login,hash,role:'student',name:nick,grade:$('#aGrade').value,ts:Date.now()}}
+   else{const org=$('#aOrg').value.trim(),name=$('#aName').value.trim(),contact=$('#aContact').value.trim();if(!org||!name||!contact){err.textContent=t('Заполните все поля');return}acc={login,hash,role:'partner',org,name,area:$('#aArea').value,contact,ts:Date.now()}}
+   await putAcc(acc);
+  }
+  me=acc;ls.set('sp_sess',{login});$('#authForm').reset();fillSelects();showAuth=false;route();renderData();toast(t('Здравствуйте')+', '+me.name.split(' ')[0]+'!');
+  if(afterAuth){const f=afterAuth;afterAuth=null;setTimeout(f,50)}
+ }catch(x){err.textContent=t('Не удалось связаться с хранилищем. Попробуйте ещё раз.')}
+ finally{$('#aBtn').disabled=false}});
+
+// ---------- routing ----------
+const roleOf=()=>{const h=location.hash.slice(1);return h==='uchenik'?'student':h==='nastavnik'?'partner':null};
+const stu=()=>me&&me.role==='student'?me:null;
+function route(keep){const role=roleOf();
+ const partnerOk=role==='partner'&&me&&me.role==='partner';
+ const auth=role&&(showAuth||(role==='partner'&&!partnerOk));
+ const studentView=role==='student'&&!auth;
+ if(auth&&authRole!==role){authRole=role;authMode='in'}
+ $('#hero').classList.toggle('hidden',!(!role||studentView));
+ $('#heroLanding').classList.toggle('hidden',!!role);$('#survey').classList.toggle('hidden',!(!role||studentView));$('#heroStudent').classList.toggle('hidden',!studentView);
+ $('#vAuth').classList.toggle('hidden',!auth);$('#vStudent').classList.toggle('hidden',!studentView);$('#vPartner').classList.toggle('hidden',!(partnerOk&&!auth));
+ if(auth)renderAuth();
+ const links=studentView?[['test','Тест'],['tasks','Пробы'],['shadow','Тень специалиста'],['exchange','Биржа задач'],['mine','Мои заявки','myCnt']]:partnerOk&&!auth?[['inbox','Заявки','inCnt'],['add','Добавить предложение']]:[];
+ $('#navLinks').innerHTML=links.map(([g,s,c])=>`<button data-go="${g}">${t(s)}${c?`<span class="cnt" id="${c}">0</span>`:''}</button>`).join('');
+ const who=role==='student'?stu():partnerOk?me:null;
+ $('#whoName').textContent=who?who.name:'';$('#logout').classList.toggle('hidden',!who);$('#loginBtn').classList.toggle('hidden',!(studentView&&!who));
+ $('#heroStats').innerHTML=heroStats();
+ if(!keep)scrollTo(0,0)}
+addEventListener('hashchange',()=>{showAuth=false;route();renderData()});
+function needLogin(fn){if(stu())return fn();afterAuth=fn;showAuth=true;authRole='student';authMode='up';route()}
+
+// ---------- matching ----------
+const live=k=>offers.filter(o=>o.kind===k&&o.active!==false);
+function score(o){let s=0;if(A.f.includes(o.f))s+=40;s+=Math.min(24,(o.s||[]).filter(x=>A.s.includes(x)).length*12);
+ if(A.w.includes(o.w))s+=12;else if(A.w.includes('mix')||o.w==='mix')s+=6;if(A.o.includes(o.o))s+=10;s+=(o.v||[]).filter(x=>A.v.includes(x)).length*7;if(o.area===A.d)s+=5;return Math.max(5,Math.min(99,Math.round(s)))}
+const why=o=>{const r=[];if(A.f.includes(o.f))r.push(t('твой интерес'));if((o.s||[]).some(v=>A.s.includes(v)))r.push(t('твои навыки'));if(A.w.includes(o.w))r.push(t('стиль работы'));if((o.v||[]).some(v=>A.v.includes(v)))r.push(t('ценности'));if(o.area===A.d)r.push(t('рядом с домом'));return r.length?t('Совпало')+': '+r.join(', '):t('Новое для тебя направление')};
+const sent=id=>stu()&&reqs.some(r=>r.student===me.login&&r.offerId===id&&r.status!=='Отклонена');
+const badge=o=>(o.verified?`<span class="ok-b">✓ ${t('Организация проверена')}</span>`:`<span class="no-b">${t('Ещё не проверена')}</span>`)+(isOwner&&!o.verified&&roleOf()==='student'?`<button class="sm ghost" data-verify="${esc(o.id)}">${t('Отметить проверенной')}</button>`:'');
+const empty=s=>`<div class="empty">${t(s)}</div>`;
+const by=(list)=>list.map(o=>({...o,sc:score(o)})).sort((a,b)=>b.sc-a.sc);
+
+function heroStats(){return `<div><strong>${live('task').length+live('problem').length}</strong>${t('предложений с задачами')}</div><div><strong>${live('shadow').length}</strong>${t('наставников')}</div><div><strong>${reqs.filter(r=>r.held).length}</strong>${t('Встреч уже состоялось')}</div>`}
+
+function renderTasks(){const list=by(live('task'));
+ $('#taskCards').innerHTML=list.length?list.map(o=>`<article class="card"><div class="top"><div><span class="tag f">${t(F[o.f])}</span><h3>${esc(o.org)}</h3><div class="meta">${esc(t(o.area))} · ${esc(t(o.fmt))}</div>${badge(o)}</div><div class="pct">${o.sc}%</div></div>
+ <div class="task"><b>${t('Микро-задача')} · ${esc(o.hours)} ${t('ч')}</b>${esc(o.title)}</div><div class="meta">${why(o)}</div>
+ <div class="row">${sent(o.id)?`<button class="sm ghost" data-go="mine">${t('Заявка отправлена')}</button>`:`<button class="sm" data-take="${esc(o.id)}">${t('Взять задачу')}</button><button class="sm ghost" data-trial="${esc(o.id)}">${t('Записаться на 1-дневную пробу')}</button>`}</div></article>`).join(''):empty('Организации ещё не добавили задач. Как только появятся, они будут здесь.')}
+
+function renderCity(){const k={};for(const f in F)k[f]={c:0,m:0,p:0};live('task').forEach(o=>k[o.f]&&k[o.f].c++);live('shadow').forEach(o=>k[o.f]&&k[o.f].m++);live('problem').forEach(o=>{const f=(SPR[o.ptype]||SPR.site).f;k[f].p++});
+ const tot=f=>k[f].c+k[f].m+k[f].p,max=Math.max(1,...Object.keys(F).map(tot));
+ $('#bars').innerHTML=Object.keys(F).sort((a,b)=>tot(b)-tot(a)).map(f=>`<div class="bar"><span>${t(F[f])}</span><i class="${A.f.includes(f)?'hi':''}" style="width:${Math.max(4,tot(f)/max*100)}%"></i><em>${tot(f)}</em></div>`).join('');
+ const f=A.f[0]||Object.keys(F).sort((a,b)=>tot(b)-tot(a))[0],n=tot(f),held=reqs.filter(r=>r.held).length,re=reqs.filter(r=>r.reinvite).length;let h,x;
+ if(n>=5){h='Здесь есть с чего начать';x='В твоём направлении в городе уже есть живые задачи и люди. Можно набрать опыт до выбора вуза, а потом решить, учиться здесь или в другом городе.'}
+ else if(n>=1){h='Немного, но можно попробовать';x='Возможностей пока немного, но их хватит, чтобы понять, твоё ли это. Уехать учиться — тоже нормальный выбор, а связи с наставниками останутся.'}
+ else{h='Пока почти пусто';x='В этом направлении в городе пока мало точек входа на платформе. Это честная картина: можно учиться там, где сильнее школа, или начать с соседнего направления.'}
+ $('#verdict').innerHTML=`<p style="color:#dfe5ff;margin:0">${t(F[f])} · ${t('на платформе')}</p><div class="big">${n}</div><div class="row" style="gap:6px 18px;color:#dfe5ff;font-size:15px;margin-bottom:12px"><span>${k[f].c} ${t('задач')}</span><span>${k[f].m} ${t('наставников')}</span><span>${k[f].p} ${t('проектов района')}</span></div><h3>${t(h)}</h3><p style="color:#e6eaff">${t(x)}</p>
+ <div class="row" style="gap:6px 18px;color:#dfe5ff;font-size:15px;margin-bottom:12px"><span>${t('Встреч уже состоялось')}: <b>${held}</b></span><span>${t('Повторных приглашений')}: <b>${re}</b></span></div><button class="sm" data-go="shadow">${t('Найти наставника')}</button>`}
+
+function checklist(m){const out=[...(QS[m.f]||[]),...(QS[A.w[0]]||QS.mix),...(A.v||[]).slice(0,2).map(v=>QS[v][0]),...QS.base.slice(0,4)];return [...new Set(out)].slice(0,9).map(t)}
+function nextDates(days){const res=[],d=new Date();d.setHours(12);for(let i=1;res.length<4&&i<21;i++){const x=new Date(d);x.setDate(d.getDate()+i);const wd=x.getDay();if((days||[]).includes(wd))res.push(t(DAYS.find(z=>z[0]===wd)[1])+', '+dm(x))}return res}
+function renderMentors(){const list=by(live('shadow'));if(!list.length){$('#mentorCards').innerHTML=empty('Наставники ещё не добавлены. Как только организации их добавят, они появятся здесь.');$('#shadowPanel').classList.add('hidden');return}
+ $('#shadowPanel').classList.remove('hidden');if(!list.some(m=>m.id===selM))selM=list[0].id;
+ $('#mentorCards').innerHTML=list.map(m=>`<article class="card ${m.id===selM?'sel':''}"><div class="top"><div><span class="tag f">${t(F[m.f])}</span><h3>${esc(m.person)}</h3><div class="meta">${esc(m.org)} · ${esc(t(m.area))}</div>${badge(m)}</div><div class="pct">${m.sc}%</div></div><p style="margin:0">${esc(m.about)}</p>
+ <div>${[lab('w',m.w),lab('o',m.o),...(m.v||[]).map(v=>lab('v',v))].filter(Boolean).map(s=>`<span class="tag">${s}</span>`).join('')}</div>
+ <div class="row"><button class="sm ${m.id===selM?'':'ghost'}" data-pick="${esc(m.id)}" aria-pressed="${m.id===selM}">${t(m.id===selM?'Выбран':'Выбрать')}</button></div></article>`).join('');renderPanel()}
+function renderPanel(){const m=live('shadow').find(x=>x.id===selM);if(!m)return;const ds=nextDates(m.days),sl=m.slots&&m.slots.length?m.slots:SLOTS;if(!ds.includes(selDay))selDay=ds[0];if(!sl.includes(selSlot))selSlot=sl[0];const cl=checklist(m);
+ $('#shadowPanel').innerHTML=`<h3>${esc(m.person)}</h3><div class="meta">${esc(m.org)}</div>
+ <p style="margin:12px 0 4px;font-weight:700">${t('День')}</p><div class="slots">${ds.length?ds.map(d=>`<button class="sm ${d===selDay?'blue':'ghost'}" data-day="${esc(d)}" aria-pressed="${d===selDay}">${esc(d)}</button>`).join(''):`<span class="meta">${t('Нет ближайших дат')}</span>`}</div>
+ <p style="margin:0 0 4px;font-weight:700">${t('Время')}</p><div class="slots">${sl.map(s=>`<button class="sm ${s===selSlot?'blue':'ghost'}" data-slot="${esc(s)}" aria-pressed="${s===selSlot}">${esc(s)}</button>`).join('')}</div>
+ <p style="margin:0;font-weight:700">${t('Твой чек-лист вопросов на смену')}</p><ol id="cl">${cl.map(q=>`<li>${q}</li>`).join('')}</ol>
+ <div class="row">${sent(m.id)?`<button class="ghost" data-go="mine">${t('Бронь уже отправлена')}</button>`:`<button id="book"${ds.length?'':' disabled'}>${t('Забронировать')}</button>`}<button class="ghost sm" id="copyCl">${t('Скопировать чек-лист')}</button></div>`}
+function sprintCard(p,btn){const sp=SPR[p.ptype]||SPR.site,h=sp.s.reduce((a,b)=>a+b[1],0);return `<article class="card"><div class="top"><div><span class="tag f">${t(PT[p.ptype]||'')}</span><h3>${esc(p.org)}</h3><div class="meta">${esc(t(p.area))}</div>${badge(p)}</div><div class="pct">${hrs(h)} ${t('ч')}</div></div>
+ <p style="margin:0">${esc(p.text)}</p><ul class="sprint">${sp.s.map(([s,x])=>`<li>${t(s)}<span>${hrs(x)} ${t('ч')}</span></li>`).join('')}</ul>
+ <details><summary>${t('Готовое ТЗ')}</summary><dl class="tz"><dt>${t('Заказчик')}</dt><dd>${esc(p.org)}, ${esc(t(p.area))}</dd><dt>${t('Задача')}</dt><dd>${esc(p.text)}</dd><dt>${t('Результат')}</dt><dd>${t(sp.res)}</dd><dt>${t('Срок')}</dt><dd>${t('Спринт')} ${hrs(h)} ${t('ч')}, ${t('можно за 1–2 дня')}</dd><dt>${t('Критерии приёмки')}</dt><dd>${sp.acc.map(t).join('; ')}</dd><dt>${t('Что нужно от заказчика')}</dt><dd>${t('Тексты, фото, 15 минут на старте и 15 минут на приёмку')}</dd></dl></details>
+ ${btn?`<div class="row">${btn}</div>`:''}</article>`}
+function renderProbs(){$('#exFilter').innerHTML=[['all','Все'],...Object.entries(PT)].map(([k,v])=>`<button class="sm ${exType===k?'blue':'ghost'}" data-ex="${k}" aria-pressed="${exType===k}">${t(v)}</button>`).join('');
+ const all=live('problem'),list=all.filter(p=>exType==='all'||p.ptype===exType);
+ $('#probCards').innerHTML=!all.length?empty('Организации ещё не добавили задач. Как только появятся, они будут здесь.'):list.length?list.map(p=>sprintCard(p,sent(p.id)?`<button class="sm ghost" data-go="mine">${t('Отклик отправлен')}</button>`:`<button class="sm" data-sprint="${esc(p.id)}">${t('Взять задачу в работу')}</button>`)).join(''):empty('Задач этого типа пока нет')}
+
+const stCls=s=>s==='Принята'?'ok':s==='Отклонена'?'no':'new';
+function reqView(r,partner){const st=r.status==='Новая'&&!partner?'На рассмотрении':r.status;
+ const flags=`${r.group?` <span class="st">${t('С другом или группой')}</span>`:''}${r.held?` <span class="st ok">${t('Встреча состоялась')}</span>`:''}${r.reinvite?` <span class="st new">${t(partner?'Пригласили снова':'Вас пригласили снова')}</span>`:''}`;
+ let act='<div></div>';
+ if(partner){if(r.status==='Новая')act=`<div class="act"><textarea id="rep_${esc(r.id)}" aria-label="${t('Ответ ученику')}" placeholder="${t('Например: ждём во вторник в 15:00, адрес…')}"></textarea><div class="row"><button class="sm blue" data-acc="${esc(r.id)}">${t('Принять')}</button><button class="sm ghost" data-dec="${esc(r.id)}">${t('Отклонить')}</button></div></div>`;
+  else if(r.status==='Принята'&&!r.held)act=`<div class="act"><button class="sm blue" data-held="${esc(r.id)}">${t('Отметить: встреча состоялась')}</button></div>`;
+  else if(r.held&&!r.reinvite)act=`<div class="act"><button class="sm" data-re="${esc(r.id)}">${t('Пригласить снова')}</button></div>`}
+ else act=`<div class="act"><button class="sm ghost" data-compl="${esc(r.id)}">${t('Сообщить о проблеме')}</button></div>`;
+ return `<div class="req"><div><span class="tag f">${esc(t(r.label))}</span> <span class="st ${stCls(r.status)}">${t(st)}</span>${flags}
+ <h3 style="margin:6px 0 2px">${esc(partner?r.sname+', '+r.grade+' '+t('класс'):r.title)}</h3>
+ <div class="meta">${partner?esc(r.title):t('Кому')+': '+esc(r.org)} · ${esc(fmt(r.ts))}</div>
+ ${r.when?`<p><b>${t('Когда')}:</b> ${esc(r.when)}</p>`:''}${r.msg?`<p style="white-space:pre-line">${esc(r.msg)}</p>`:''}
+ ${r.reply?`<div class="reply"><b>${t(partner?'Ваш ответ':'Ответ')}:</b> ${esc(r.reply)}</div>`:''}</div>${act}</div>`}
+function renderMine(){const u=stu(),b=$('#mineBody');
+ if(!u){b.innerHTML=`<div class="empty"><p style="margin:0 auto 12px">${t('Чтобы отправлять заявки и видеть ответы, войди или зарегистрируйся. Это займёт минуту и не требует телефона.')}</p><button id="loginInline">${t('Войти')}</button></div>`;return}
+ const mine=reqs.filter(r=>r.student===u.login);const c=$('#myCnt');if(c)c.textContent=mine.length;
+ const tabs=[['all','Все'],['Новая','На рассмотрении'],['Принята','Приняты'],['Отклонена','Отклонены']],list=mine.filter(r=>myTab==='all'||r.status===myTab);
+ b.innerHTML=`<div class="tabs">${tabs.map(([k,v])=>`<button class="sm" data-mt="${k}" aria-pressed="${myTab===k}">${t(v)} (${k==='all'?mine.length:mine.filter(r=>r.status===k).length})</button>`).join('')}</div>`+(list.length?list.map(r=>reqView(r,false)).join(''):empty('Здесь пока пусто. Пройди тест и возьми первую задачу.'))}
+
+// ---------- partner ----------
+function renderPartner(){const mineO=offers.filter(o=>o.owner===me.login),ids=mineO.map(o=>o.id),inc=reqs.filter(r=>r.owner===me.login||ids.includes(r.offerId)),n=s=>inc.filter(r=>r.status===s).length;
+ $('#pTitle').textContent=t('Здравствуйте')+', '+me.name.split(' ')[0];
+ $('#pSub').textContent=mineO.length?t('Вы принимаете заявки как')+' '+me.org:t('Разместите первое предложение, и ученики начнут откликаться.');
+ $('#kpis').innerHTML=`<div class="hot"><strong>${n('Новая')}</strong>${t('новых')}</div><div><strong>${n('Принята')}</strong>${t('принято')}</div><div><strong>${inc.filter(r=>r.held).length}</strong>${t('состоялось встреч')}</div><div><strong>${inc.filter(r=>r.reinvite).length}</strong>${t('пригласили снова')}</div>`;
+ const c=$('#inCnt');if(c)c.textContent=n('Новая');
+ const tabs=[['new','Новые'],['Принята','Принятые'],['held','Состоялись'],['Отклонена','Отклонённые'],['all','Все']],pick=k=>k==='new'?inc.filter(r=>r.status==='Новая'):k==='held'?inc.filter(r=>r.held):k==='all'?inc:inc.filter(r=>r.status===k);
+ $('#inTabs').innerHTML=tabs.map(([k,v])=>`<button class="sm" data-it="${k}" aria-pressed="${inTab===k}">${t(v)} (${pick(k).length})</button>`).join('');
+ const keep={};for(const x of $$('#inList textarea'))keep[x.id]=x.value;const list=pick(inTab);
+ $('#inList').innerHTML=list.length?list.map(r=>reqView(r,true)).join(''):empty(inTab==='new'?'Новых заявок нет. Как только ученик откликнется, она появится здесь.':'В этом разделе пусто');
+ for(const k in keep){const x=document.getElementById(k);if(x)x.value=keep[k]}
+ $('#myOffers').innerHTML=mineO.length?mineO.map(o=>{const b=`<button class="sm ghost" data-del="${esc(o.id)}">${t('Снять с публикации')}</button>`;
+  if(o.kind==='problem')return sprintCard(o,b);
+  const head=o.kind==='task'?`${t('Микро-задача')} · ${esc(o.hours)} ${t('ч')}`:t('Тень специалиста (наставник)');
+  return `<article class="card"><span class="tag f">${t(F[o.f])}</span><h3>${esc(o.kind==='task'?o.title:o.person)}</h3><div class="meta">${head}</div>${o.about?`<p style="margin:0">${esc(o.about)}</p>`:''}<div class="row">${b}</div></article>`}).join(''):empty('Вы ещё ничего не добавили');
+ $('#complaints').classList.toggle('hidden',!isOwner);
+ if(isOwner)$('#cList').innerHTML=complaints.length?complaints.map(c=>`<div class="req"><div><h3 style="margin:0 0 4px">${esc(c.title)}</h3><div class="meta">${esc(c.org)} · ${esc(fmt(c.ts))}</div><p style="white-space:pre-line">${esc(c.text)}</p></div><div></div></div>`).join(''):empty('Жалоб нет')}
+
+function chipSet(name,items,multi,cur){return `<div class="chips">${items.map(([v,l])=>`<label><input type="${multi?'checkbox':'radio'}" name="${name}" value="${esc(v)}"${(cur||[]).includes(v)?' checked':''}>${esc(t(l))}</label>`).join('')}</div>`}
+const fieldSel=id=>`<select id="${id}">${Object.entries(F).map(([k,v])=>`<option value="${k}">${t(v)}</option>`).join('')}</select>`;
+function renderForm(){$('#kindTabs').innerHTML=[['task','Микро-задача'],['shadow','Тень специалиста (наставник)'],['problem','Проблема на бирже']].map(([k,v])=>`<button class="sm ${kind===k?'blue':'ghost'}" data-kind="${k}" aria-pressed="${kind===k}">${t(v)}</button>`).join('');
+ const style=`<p class="field"><span>${t('Стиль работы')}</span></p>${chipSet('oW',Q.w,false,['mix'])}<p class="field"><span>${t('С чем работа')}</span></p>${chipSet('oO',Q.o,false,[])}<p class="field"><span>${t('Что ценно в этой работе')}</span></p>${chipSet('oV',Q.v,true,[])}`;
+ let h='';
+ if(kind==='task')h=`<label class="field"><span>${t('Что нужно сделать ученику')}</span><input id="oTitle" required placeholder="${t('Например: найти 3 ошибки в нашем приложении')}"></label>
+  <div class="g"><label class="field"><span>${t('Направление')}</span>${fieldSel('oF')}</label><label class="field"><span>${t('Сколько времени')}</span><select id="oH">${HRS.map(x=>`<option>${x}</option>`).join('')}</select></label><label class="field"><span>${t('Формат')}</span><select id="oFmt">${FMT.map(x=>`<option value="${x}">${t(x)}</option>`).join('')}</select></label></div>
+  <p class="field"><span>${t('Какие навыки пригодятся')}</span></p>${chipSet('oS',Q.s,true,[])}${style}`;
+ else if(kind==='shadow')h=`<div class="g"><label class="field"><span>${t('Специалист: имя и должность')}</span><input id="oPerson" required placeholder="${t('Например: Ерлан, инженер-энергетик')}"></label><label class="field"><span>${t('Направление')}</span>${fieldSel('oF')}</label></div>
+  <label class="field"><span>${t('Чем занимается, в двух словах')}</span><textarea id="oAbout" required></textarea></label>
+  <p class="field"><span>${t('Дни недели')}</span></p>${chipSet('oD',DAYS.map(([n,d])=>[String(n),d]),true,['2','4'])}<p class="field"><span>${t('Часы')}</span></p>${chipSet('oSl',SLOTS.map(s=>[s,s]),true,[SLOTS[2]])}${style}`;
+ else h=`<label class="field"><span>${t('Что нужно')}</span><select id="oPt">${Object.entries(PT).map(([k,v])=>`<option value="${k}">${t(v)}</option>`).join('')}</select></label>
+  <label class="field"><span>${t('Опишите проблему в 1–2 предложениях')}</span><textarea id="oText" required placeholder="${t('Клиенты не знают, когда мы работаем…')}"></textarea></label>`;
+ $('#offerForm').innerHTML=h+`<button type="submit" class="blue">${t('Опубликовать')}</button>`}
+const vals=n=>$$(`input[name=${n}]:checked`).map(i=>i.value);
+$('#offerForm').addEventListener('submit',async e=>{e.preventDefault();if(!me)return;
+ const o={id:uid('o'),kind,owner:me.login,org:me.org,area:me.area,contact:me.contact,active:true,ts:Date.now()};
+ if(kind==='task'){Object.assign(o,{title:$('#oTitle').value.trim(),f:$('#oF').value,hours:$('#oH').value,fmt:$('#oFmt').value,s:vals('oS'),w:vals('oW')[0]||'mix',o:vals('oO')[0]||'',v:vals('oV')});if(!o.title)return}
+ else if(kind==='shadow'){Object.assign(o,{person:$('#oPerson').value.trim(),about:$('#oAbout').value.trim(),f:$('#oF').value,days:vals('oD').map(Number),slots:vals('oSl'),w:vals('oW')[0]||'mix',o:vals('oO')[0]||'',v:vals('oV')});if(!o.person||!o.about)return}
+ else{Object.assign(o,{ptype:$('#oPt').value,text:$('#oText').value.trim()});o.f=(SPR[o.ptype]||SPR.site).f;if(!o.text)return}
+ try{await putOffer(o);renderForm();toast(t('Опубликовано'))}catch(x){toast(t('Не удалось сохранить'))}});
+
+function renderData(){if(roleOf()==='student'&&!$('#vStudent').classList.contains('hidden')){renderTasks();renderCity();renderMentors();renderProbs();renderMine()}
+ if(roleOf()==='partner'&&me&&me.role==='partner')renderPartner();$('#heroStats').innerHTML=heroStats()}
+
+// ---------- dialogs ----------
+let pending=null;const dlg=$('#dlg'),cdlg=$('#cdlg');
+const openD=d=>{try{d.showModal()}catch(e){d.setAttribute('open','')}};
+function openDlg(p){pending=p;$('#dlgTitle').textContent=p.title;$('#dlgSub').textContent=p.sub;$('#fPlanLbl').textContent=t(p.planLbl);$('#fPlan').value=p.plan||'';$('#fConsent').checked=false;$('#fGroup').checked=false;$('#dErr').textContent='';openD(dlg)}
+$('#dlgCancel').addEventListener('click',()=>dlg.close());
+$('#dlgForm').addEventListener('submit',async e=>{e.preventDefault();const u=stu();if(!pending||!u)return;
+ if(!$('#fConsent').checked){$('#dErr').textContent=t('Нужно согласие родителей');return}
+ const r={id:uid('r'),kind:pending.kind,label:pending.label,offerId:pending.offerId,owner:pending.owner,title:pending.title2,org:pending.org,when:pending.when||'',msg:$('#fPlan').value.trim(),student:u.login,sname:u.name,grade:u.grade,consent:true,group:$('#fGroup').checked,status:'Новая',reply:'',held:false,reinvite:false,ts:Date.now()};
+ $('#dlgOk').disabled=true;try{await putReq(r);dlg.close();toast(t('Заявка отправлена')+': '+pending.org)}catch(x){$('#dErr').textContent=t('Не удалось отправить. Попробуйте ещё раз')}finally{$('#dlgOk').disabled=false}});
+let complFor=null;
+$('#cCancel').addEventListener('click',()=>cdlg.close());
+$('#cForm').addEventListener('submit',async e=>{e.preventDefault();const s=$('#cText').value.trim(),r=reqs.find(x=>x.id===complFor);if(!s||!r)return;
+ try{await putCompl({id:uid('c'),reqId:r.id,student:r.student,title:r.title,org:r.org,text:s,ts:Date.now()});cdlg.close();$('#cText').value='';toast(t('Жалоба отправлена модератору'))}catch(x){toast(t('Не удалось сохранить'))}});
+async function patch(id,p,msg){try{await patchReq(id,p);toast(t(msg))}catch(x){toast(t('Не удалось сохранить'))}}
+
+// ---------- events ----------
+document.addEventListener('click',e=>{const b=e.target.closest('button,[data-route]');if(!b)return;const d=b.dataset;
+ if(d.route!==undefined){showAuth=false;if(location.hash.slice(1)===d.route){route();renderData()}else location.hash=d.route}
+ else if(d.go){document.getElementById(d.go)?.scrollIntoView()}
+ else if(d.am){authMode=d.am;renderAuth()}
+ else if(b.id==='lang'){lang=lang==='kk'?'ru':'kk';try{localStorage.setItem('sp_lang',lang)}catch(x){}applyLang()}
+ else if(b.id==='logout'){me=null;ls.set('sp_sess',null);authMode='in';route();renderData()}
+ else if(b.id==='loginBtn'||b.id==='loginInline'){afterAuth=()=>$('#mine').scrollIntoView();showAuth=true;authRole='student';authMode='in';route()}
+ else if(b.id==='authBack'){showAuth=false;afterAuth=null;if(roleOf()==='partner')location.hash='';else{route();renderData()}}
+ else if(d.take||d.trial){const o=offers.find(x=>x.id===(d.take||d.trial)),trial=!!d.trial;if(!o)return;
+  needLogin(()=>openDlg({kind:'task',offerId:o.id,owner:o.owner,org:o.org,label:trial?'Однодневная проба':'Микро-задача',title2:o.title,title:t(trial?'Однодневная проба':'Микро-задача')+': '+o.org,sub:o.title+' · '+o.hours+' '+t('ч'),planLbl:'Сообщение наставнику',plan:t(trial?'Здравствуйте! Хочу провести один день у вас и посмотреть, как устроена работа.':'Здравствуйте! Хочу выполнить задачу. Удобно после уроков.')}))}
+ else if(d.pick){selM=d.pick;renderMentors();if(innerWidth<900)$('#shadowPanel').scrollIntoView()}
+ else if(d.day){selDay=d.day;renderPanel()}
+ else if(d.slot){selSlot=d.slot;renderPanel()}
+ else if(b.id==='book'){const m=live('shadow').find(x=>x.id===selM);if(!m)return;const when=selDay+', '+selSlot;
+  needLogin(()=>openDlg({kind:'shadow',offerId:m.id,owner:m.owner,org:m.org,label:'Тень специалиста',title2:m.person+' · '+m.org,when,title:t('Тень специалиста')+': '+when,sub:m.person+' · '+m.org,planLbl:'Твой чек-лист (наставник увидит его заранее)',plan:checklist(m).map((q,i)=>(i+1)+'. '+q).join('\n')}))}
+ else if(b.id==='copyCl'){const s=$$('#cl li').map((l,i)=>(i+1)+'. '+l.textContent).join('\n');navigator.clipboard?.writeText(s).then(()=>toast(t('Чек-лист скопирован')),()=>toast(t('Не удалось скопировать')))}
+ else if(d.ex){exType=d.ex;renderProbs()}
+ else if(d.sprint){const p=offers.find(x=>x.id===d.sprint);if(!p)return;const sp=SPR[p.ptype]||SPR.site;
+  needLogin(()=>openDlg({kind:'sprint',offerId:p.id,owner:p.owner,org:p.org,label:'Спринт',title2:p.text,title:t('Взять задачу в работу'),sub:p.org+' · '+t(p.area),planLbl:'Мини-план решения для владельца (можно править)',plan:t('Мой план')+':\n'+sp.s.map(([s,h],i)=>(i+1)+'. '+t(s)+' ('+hrs(h)+' '+t('ч')+')').join('\n')+'\n'+t('Результат')+': '+t(sp.res)+'.\n'+t('Готов(а) начать в ближайшие выходные.')}))}
+ else if(d.mt){myTab=d.mt;renderMine()}
+ else if(d.it){inTab=d.it;renderPartner()}
+ else if(d.kind){kind=d.kind;renderForm()}
+ else if(d.del){delOffer(d.del).then(()=>toast(t('Снято с публикации')),()=>toast(t('Не удалось сохранить')))}
+ else if(d.acc||d.dec){const id=d.acc||d.dec,x=document.getElementById('rep_'+id);patch(id,{status:d.acc?'Принята':'Отклонена',reply:x?x.value.trim():'',decidedAt:Date.now()},d.acc?'Заявка принята, ученик увидит ответ':'Заявка отклонена')}
+ else if(d.held)patch(d.held,{held:true,heldAt:Date.now()},'Сохранено');
+ else if(d.re)patch(d.re,{reinvite:true,reinviteAt:Date.now()},'Сохранено');
+ else if(d.verify){patchOffer(d.verify,{verified:true,verifiedAt:Date.now()}).then(()=>toast(t('Сохранено')),()=>toast(t('Не удалось сохранить')))}
+ else if(d.compl){complFor=d.compl;openD(cdlg)}
+ else if(b.id==='resetQ'){A={f:[],s:[],w:[],o:[],v:[],d:AREAS[0]};ls.set('sp_answers',A);buildChips()}
+});
+document.querySelector('nav b').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.click()});
+$('#quiz').addEventListener('submit',e=>{e.preventDefault();const r=readQuiz();if(!r.f.length){$('#qHint').textContent=t('Выбери хотя бы один интерес');return}
+ A=r;ls.set('sp_answers',A);selM=null;renderData();$('#tasks').scrollIntoView();toast(t('Подборка обновлена'))});
+
+fillSelects();buildChips();renderForm();renderSurvey();
+if(lang==='kk')applyLang();else route();
+}
+</script>
+</body>
+</html>
